@@ -1,0 +1,47 @@
+[
+ {
+  "attach_files": "",
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Pending HOD Approval\"",
+  "condition_type": "Python",
+  "date_changed": null,
+  "datetime_changed": null,
+  "datetime_last_run": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Business Trip Request",
+  "enabled": 1,
+  "event": "Value Change",
+  "filters": null,
+  "from_attach_field": null,
+  "is_standard": 0,
+  "message": "Hello,<br><br>\r\n\r\nA new Business Trip Request is awaiting your approval.<br><br>\r\n\r\nRequest: {{ doc.name }}<br>\r\nEmployee: {{ doc.employee }} ({{ doc.first_name }} {{ doc.last_name }})<br>\r\nPurpose: {{ doc.purpose_of_travel }}<br>\r\nTravel Dates: {{ doc.departure_date }} → {{ doc.arrival_date }}<br>\r\nEstimated Cost: {{ doc.estimated_cost }}<br><br>\r\n\r\nOpen request: {{ frappe.utils.get_url_to_form(\"Business Trip Request\", doc.name) }}<br><br>\r\n\r\nThanks",
+  "message_type": "Markdown",
+  "method": null,
+  "minutes_offset": 0,
+  "modified": "2026-05-15 15:51:46.462365",
+  "module": null,
+  "name": "Notification for HOD for BTR Approval",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "receiver_by_document_field": "expense_approver",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 0,
+  "send_to_all_assignees": 0,
+  "sender": "Developers",
+  "sender_email": "developers@girmantech.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Business Trip Request {{ doc.name }} awaiting your approval",
+  "value_changed": "workflow_state"
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "app": "prettl_pma",
+ "charts": [],
+ "content": "[{\"id\":\"qNmIdRkfBZ\",\"type\":\"header\",\"data\":{\"text\":\"<span style=\\\"font-size: 16px;\\\">Travel Management (</span>Reisemanagement)\",\"col\":12}},{\"id\":\"b8F-6X_z5u\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Business Trip Request (Reiseantrag)\",\"col\":7}},{\"id\":\"zDO0IDVMJS\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Travel Policy Settings (Reiserichtlinie Einstellungen)\",\"col\":7}},{\"id\":\"O1RBjKR6Cc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Travel Visa Settings (Einstellungen f\u00fcr Reisevisa)\",\"col\":7}}]",
+ "creation": "2026-05-14 18:34:47.973480",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "folder-normal",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Travel Management",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-05-15 11:55:31.610521",
+ "modified_by": "Administrator",
+ "module": "Prettl PMA",
+ "name": "Travel Management",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "Welcome Workspace",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 23.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Travel Policy Settings (Reiserichtlinie Einstellungen)",
+   "link_to": "Travel Policy Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Travel Visa Settings (Einstellungen f\u00fcr Reisevisa)",
+   "link_to": "Travel Visa Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Business Trip Request (Reiseantrag)",
+   "link_to": "Business Trip Request",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "Travel Management",
+ "type": "Workspace"
+}

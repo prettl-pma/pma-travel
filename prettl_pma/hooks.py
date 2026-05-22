@@ -5,6 +5,40 @@ app_description = "Travel Management System"
 app_email = "sanjay.malik@girmantech.com"
 app_license = "mit"
 
+
+fixtures = [
+    {"dt": "Workflow", "filters": [["name", "in", ["BTR workflow"]]]},
+    {"dt": "Workflow State", "filters": [["name", "in", [
+        "Draft",
+        "Pending HOD Approval",
+        "Rejected",
+        "Approved by HOD",
+        "Booking Completed",
+        "Cancel",
+        "Cancelled"
+    ]]]},
+    {"dt": "Workflow Action Master", "filters": [["name", "in", [
+        "Submit",
+        "Approve",
+        "Reject",
+        "Request Cancel",
+        "Approval Cancel",
+        "Cancel",
+        "Mark Booking Completed"
+    ]]]},
+    {"dt": "Role", "filters": [["name", "in", [
+        "Travel Manager"
+    ]]]},
+    {"dt": "Custom DocPerm", "filters": [["parent", "in", [
+        "Business Trip Request",
+        "Travel Policy Settings",
+        "Travel Visa Settings"
+    ]]]},
+    {"dt": "Notification", "filters": [["name", "in", [
+        "Notification for HOD for BTR Approval"
+    ]]]}
+]
+
 # Apps
 # ------------------
 
@@ -123,6 +157,9 @@ app_license = "mit"
 # permission_query_conditions = {
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
+permission_query_conditions = {
+    "Business Trip Request": "prettl_pma.api.btr_permissions.get_permission_query_conditions",
+}
 #
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
