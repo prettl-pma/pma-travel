@@ -567,13 +567,12 @@ function render_companions_preview(frm) {
 
 		docFields.forEach((f) => {
 			const url = row[f.key];
+			if (!url) {
+				return;
+			}
 			html += `<div style="margin-bottom:10px">`;
 			html += `<div style="font-size:1.2rem; font-weight:700;margin-bottom:6px">${f.label}</div>`;
-			if (!url) {
-				html += `<div style="color:#6c757d"><em>Not provided</em></div>`;
-			} else {
-				html += get_attachment_preview_html(url, 300);
-			}
+			html += get_attachment_preview_html(url, 300);
 			html += `</div>`;
 		});
 
