@@ -38,4 +38,4 @@ def get_permission_query_conditions(user):
         return "(" + " OR ".join(conditions) + ")"
 
     # Other users: no additional restriction (fall back to Role Permission Manager)
-    return ""
+    return "" 
