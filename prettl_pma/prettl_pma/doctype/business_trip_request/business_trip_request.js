@@ -57,6 +57,12 @@ frappe.ui.form.on("Business Trip Request", {
 	rent_car_booking_attachment: function (frm) {
 		render_attachment_preview(frm, "rent_car_booking_attachment", "rent_car_booking_attachment_preview");
 	},
+	additional_travelers_add: function (frm) {
+		render_companions_preview(frm);
+	},
+	additional_travelers_remove: function (frm) {
+		render_companions_preview(frm);
+	},
 });
 
 async function ensure_policy_gate(frm) {
@@ -145,13 +151,13 @@ async function fetch_visa_regulations_url() {
 }
 
 function set_visa_ack_description(frm, visa_url) {
-	if (!visa_url) {
+	if (!visa_url || !isSafeExternalUrl(visa_url)) {
 		frm.set_df_property("visa_rules_ack", "description", "Visa regulations:");
 		return;
 	}
 
 	const link = document.createElement("a");
-	link.href = visa_url;
+	link.href = normalizeUrlString(visa_url);
 	link.target = "_blank";
 	link.rel = "noopener noreferrer";
 	link.textContent = "Visit Auswaertiges Amt";
@@ -235,6 +241,8 @@ async function open_policy_dialog(frm, policy_urls) {
 
 	d.$wrapper.on("hidden.bs.modal", () => {
 		frm.__policy_dialog_open = false;
+		// Release PDF.js worker memory when the dialog is fully dismissed.
+		cleanup_policy_viewer(d);
 	});
 }
 
@@ -271,11 +279,176 @@ function reset_acceptance_gate(d) {
 	d.get_primary_btn().prop("disabled", true);
 }
 
+const POLICY_PDF_SCALE = 1.2;
+const POLICY_LAZY_SCROLL_THRESHOLD = 200;
+
+function cleanup_policy_viewer(d) {
+	if (d.__policy_container && d.__policy_scroll_handler) {
+		d.__policy_container.removeEventListener("scroll", d.__policy_scroll_handler);
+	}
+	// Destroy the PDF document to release the PDF.js worker memory.
+	// This must happen before nulling state so we still have the reference.
+	if (d.__policy_state && d.__policy_state.pdf) {
+		d.__policy_state.pdf.destroy().catch(() => {});
+	}
+	d.__policy_scroll_handler = null;
+	d.__policy_container = null;
+	d.__policy_state = null;
+}
+
+async function render_policy_page(pdf, page_num, scale = POLICY_PDF_SCALE) {
+	const page = await pdf.getPage(page_num);
+	const viewport = page.getViewport({ scale });
+	const canvas = document.createElement("canvas");
+	const context = canvas.getContext("2d");
+	canvas.height = viewport.height;
+	canvas.width = viewport.width;
+	canvas.style.display = "block";
+	canvas.style.margin = "0 auto 12px";
+	await page.render({ canvasContext: context, viewport }).promise;
+	return canvas;
+}
+
+function are_all_policy_pages_rendered(state) {
+	return Boolean(state && state.next_page > state.num_pages);
+}
+
+function is_near_policy_bottom(container) {
+	return (
+		container.scrollTop + container.clientHeight >=
+		container.scrollHeight - POLICY_LAZY_SCROLL_THRESHOLD
+	);
+}
+
+function update_policy_accept_gate(d, container) {
+	const state = d.__policy_state;
+	if (!state || d.__render_id !== state.render_id) {
+		return;
+	}
+	// Require the full PDF to be rendered and the user to reach the bottom.
+	if (!are_all_policy_pages_rendered(state)) {
+		return;
+	}
+	if (is_at_bottom(container)) {
+		show_accept_checkbox(d);
+	}
+}
+
+function get_or_create_policy_footer(container) {
+	let footer = container.querySelector(".policy-lazy-footer");
+	if (!footer) {
+		footer = document.createElement("div");
+		footer.className = "policy-lazy-footer";
+		footer.style.padding = "8px 0";
+		footer.style.textAlign = "center";
+		footer.style.color = "#4c5a67";
+		footer.style.fontSize = "12px";
+		container.appendChild(footer);
+	}
+	return footer;
+}
+
+function update_policy_footer(d, container) {
+	const state = d.__policy_state;
+	if (!state) {
+		return;
+	}
+
+	const footer = get_or_create_policy_footer(container);
+	if (are_all_policy_pages_rendered(state)) {
+		footer.textContent = "";
+		footer.style.display = "none";
+		return;
+	}
+
+	footer.style.display = "block";
+	footer.textContent = state.rendering
+		? "Loading next page..."
+		: "Scroll down to continue reading...";
+}
+
+async function render_next_policy_page(d, container) {
+	const state = d.__policy_state;
+	if (!state || state.rendering || state.next_page > state.num_pages) {
+		return false;
+	}
+	if (d.__render_id !== state.render_id) {
+		return false;
+	}
+
+	state.rendering = true;
+	update_policy_footer(d, container);
+	const page_num = state.next_page;
+
+	try {
+		const canvas = await render_policy_page(state.pdf, page_num);
+		if (d.__render_id !== state.render_id) {
+			return false;
+		}
+		container.insertBefore(canvas, get_or_create_policy_footer(container));
+		state.next_page += 1;
+		update_policy_footer(d, container);
+		return true;
+	} finally {
+		state.rendering = false;
+		update_policy_footer(d, container);
+	}
+}
+
+async function maybe_render_more_policy_pages(d, container) {
+	const state = d.__policy_state;
+	if (!state || state.rendering || d.__render_id !== state.render_id) {
+		return;
+	}
+
+	const should_load =
+		state.next_page <= state.num_pages &&
+		(is_near_policy_bottom(container) || is_at_bottom(container));
+
+	if (!should_load) {
+		return;
+	}
+
+	await render_next_policy_page(d, container);
+
+	// Short pages may fit without scrolling; keep loading while still at the bottom.
+	if (
+		state.next_page <= state.num_pages &&
+		is_at_bottom(container) &&
+		!state.rendering
+	) {
+		await maybe_render_more_policy_pages(d, container);
+	}
+}
+
+function setup_policy_lazy_scroll(d, container) {
+	const handler = () => {
+		maybe_render_more_policy_pages(d, container).then(() => {
+			update_policy_accept_gate(d, container);
+		});
+	};
+	d.__policy_scroll_handler = handler;
+	d.__policy_container = container;
+	container.addEventListener("scroll", handler);
+}
+
 async function render_policy_for_lang(d, policy_urls, lang) {
 	const url = policy_urls[lang];
 	reset_acceptance_gate(d);
+	cleanup_policy_viewer(d);
+
 	if (!url) {
 		show_missing_policy(d, lang);
+		return;
+	}
+	if (!isSafeAttachmentUrl(url)) {
+		show_invalid_policy_url(d);
+		return;
+	}
+
+	const safe_url = resolveSafeAttachmentUrl(url);
+	if (!safe_url) {
+		show_invalid_policy_url(d);
 		return;
 	}
 
@@ -293,38 +466,40 @@ async function render_policy_for_lang(d, policy_urls, lang) {
 	d.__render_id = render_id;
 
 	try {
-		// Render every PDF page to a canvas.
-		const pdf = await pdfjsLib.getDocument(url).promise;
-		for (let page_num = 1; page_num <= pdf.numPages; page_num++) {
-			if (d.__render_id !== render_id) {
-				return;
-			}
-			const page = await pdf.getPage(page_num);
-			const viewport = page.getViewport({ scale: 1.2 });
-			const canvas = document.createElement("canvas");
-			const context = canvas.getContext("2d");
-			canvas.height = viewport.height;
-			canvas.width = viewport.width;
-			canvas.style.display = "block";
-			canvas.style.margin = "0 auto 12px";
-			container.appendChild(canvas);
-			await page.render({ canvasContext: context, viewport }).promise;
+		const pdf = await pdfjsLib.getDocument(safe_url).promise;
+		if (d.__render_id !== render_id) {
+			// A newer render started while this one was loading; free the worker memory.
+			pdf.destroy().catch(() => {});
+			return;
 		}
+
+		d.__policy_state = {
+			pdf,
+			render_id,
+			next_page: 1,
+			num_pages: pdf.numPages,
+			rendering: false,
+		};
+
+		const first_canvas = await render_policy_page(pdf, 1);
+		if (d.__render_id !== render_id) {
+			// Superseded after page 1 rendered; state already cleaned up by the new render.
+			pdf.destroy().catch(() => {});
+			return;
+		}
+
+		container.appendChild(first_canvas);
+		d.__policy_state.next_page = 2;
+		get_or_create_policy_footer(container);
+		update_policy_footer(d, container);
+		setup_policy_lazy_scroll(d, container);
+
+		// Load additional short pages that fit without scrolling yet.
+		await maybe_render_more_policy_pages(d, container);
+		update_policy_accept_gate(d, container);
 	} catch (err) {
 		show_policy_error("Failed to render policy", err);
 		throw err;
-	}
-
-	// Unlock acceptance when the user scrolls to the bottom.
-	container.addEventListener("scroll", () => {
-		if (is_at_bottom(container)) {
-			show_accept_checkbox(d);
-		}
-	});
-
-	// If there is no scroll, show acceptance immediately.
-	if (is_at_bottom(container)) {
-		show_accept_checkbox(d);
 	}
 }
 
@@ -442,6 +617,14 @@ function show_missing_policy(d, lang) {
 	);
 }
 
+function show_invalid_policy_url(d) {
+	const viewer = d.fields_dict.viewer;
+	if (!viewer || !viewer.$wrapper) {
+		return;
+	}
+	viewer.$wrapper.empty().append(createPreviewFallbackMessage());
+}
+
 const ATTACHMENT_PREVIEWS = [
 	{
 		attachField: "hotel_attachment",
@@ -495,30 +678,237 @@ function render_all_attachment_previews(frm) {
 	});
 }
 
+function ensure_preview_cache(frm) {
+	// Frappe can reuse the same form object when the user navigates between
+	// documents of the same DocType.  Detect that case by comparing the
+	// current doc name against the one the cache was built for, and wipe
+	// both caches so every preview is rebuilt for the new document.
+	const current_doc = frm.doc.name || "";
+	if (frm.__preview_doc_name !== current_doc) {
+		frm.__attachment_preview_cache = {};
+		frm.__companions_preview_signature = null;
+		frm.__preview_doc_name = current_doc;
+	}
+}
+
+function get_companions_preview_signature(rows) {
+	return JSON.stringify(
+		(rows || []).map((row) => ({
+			first_name: row.first_name || "",
+			last_name: row.last_name || "",
+			passport: row.passport || "",
+			personal_id: row.personal_id || "",
+			license: row.license || "",
+		}))
+	);
+}
+
 function render_attachment_preview(frm, attach_field, preview_field) {
 	const wrapper = frm.fields_dict[preview_field]?.$wrapper;
 	if (!wrapper) {
 		return;
 	}
-	const url = frm.doc[attach_field];
-	if (!url) {
-		wrapper.empty();
+
+	ensure_preview_cache(frm);
+	const url = frm.doc[attach_field] || "";
+	const cached_url = frm.__attachment_preview_cache[preview_field];
+
+	if (cached_url === url) {
 		return;
 	}
-	const html = get_attachment_preview_html(url, 300);
-	wrapper.html(html);
+
+	wrapper.empty();
+
+	if (!url) {
+		frm.__attachment_preview_cache[preview_field] = "";
+		return;
+	}
+
+	appendAttachmentPreview(wrapper[0], url, 300);
+	frm.__attachment_preview_cache[preview_field] = url;
 }
 
-function get_attachment_preview_html(url, height = 300) {
-	if (!url) return "";
-	const lower = url.toLowerCase();
-	if (lower.endsWith(".pdf")) {
-		return `<iframe src="${url}" style="width:100%;height:${height}px;border:1px solid #d1d8dd;border-radius:6px"></iframe>`;
+const DANGEROUS_URL_SCHEME = /^(javascript|data|vbscript|blob):/i;
+const PREVIEW_IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp)$/i;
+
+function normalizeUrlString(url) {
+	if (url === null || url === undefined) {
+		return "";
 	}
-	if (lower.match(/\.(png|jpg|jpeg|gif|webp)$/)) {
-		return `<div style="width:100%;height:${height}px;border:1px solid #d1d8dd;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#f8f9fa;overflow:hidden"><img src="${url}" style="max-width:100%;max-height:100%;object-fit:contain"/></div>`;
+	return String(url).trim();
+}
+
+function isAllowedFrappeFilePath(pathname) {
+	return (
+		pathname.startsWith("/files/") || pathname.startsWith("/private/files/")
+	);
+}
+
+function isTrustedAttachmentOrigin(url_origin, page_origin) {
+	if (url_origin === page_origin) {
+		return true;
 	}
-	return `<a href="${url}" target="_blank" rel="noopener noreferrer">View attachment</a>`;
+
+	try {
+		const url = new URL(url_origin);
+		const page = new URL(page_origin);
+		if (url.protocol !== page.protocol || url.port !== page.port) {
+			return false;
+		}
+
+		const trusted_hostnames = new Set(["localhost", "127.0.0.1", page.hostname]);
+		if (page.hostname.endsWith(".local")) {
+			trusted_hostnames.add(page.hostname);
+		}
+		if (url.hostname.endsWith(".local")) {
+			trusted_hostnames.add(url.hostname);
+		}
+
+		return (
+			trusted_hostnames.has(url.hostname) &&
+			trusted_hostnames.has(page.hostname)
+		);
+	} catch {
+		return false;
+	}
+}
+
+function isSafeAttachmentUrl(url) {
+	const trimmed = normalizeUrlString(url);
+	if (!trimmed || DANGEROUS_URL_SCHEME.test(trimmed)) {
+		return false;
+	}
+
+	if (isAllowedFrappeFilePath(trimmed)) {
+		return true;
+	}
+
+	try {
+		const parsed = new URL(trimmed, window.location.origin);
+		if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+			return false;
+		}
+		if (!isAllowedFrappeFilePath(parsed.pathname)) {
+			return false;
+		}
+		return isTrustedAttachmentOrigin(parsed.origin, window.location.origin);
+	} catch {
+		return false;
+	}
+}
+
+function resolveSafeAttachmentUrl(url) {
+	if (!isSafeAttachmentUrl(url)) {
+		return null;
+	}
+
+	const trimmed = normalizeUrlString(url);
+	if (trimmed.startsWith("/")) {
+		return trimmed;
+	}
+
+	try {
+		const parsed = new URL(trimmed, window.location.origin);
+		return parsed.pathname + parsed.search;
+	} catch {
+		return null;
+	}
+}
+
+function isSafeExternalUrl(url) {
+	const trimmed = normalizeUrlString(url);
+	if (!trimmed || DANGEROUS_URL_SCHEME.test(trimmed)) {
+		return false;
+	}
+
+	try {
+		return new URL(trimmed).protocol === "https:";
+	} catch {
+		return false;
+	}
+}
+
+function createPreviewFallbackMessage() {
+	const message = document.createElement("div");
+	message.textContent =
+		"Preview unavailable — invalid or unsupported attachment URL.";
+	message.style.padding = "12px";
+	message.style.color = "#4c5a67";
+	message.style.border = "1px solid #d1d8dd";
+	message.style.borderRadius = "6px";
+	message.style.background = "#f8f9fa";
+	return message;
+}
+
+function appendAttachmentPreview(container, url, height = 300) {
+	const dom_container = resolveDomContainer(container);
+	if (!dom_container) {
+		return;
+	}
+
+	if (!isSafeAttachmentUrl(url)) {
+		dom_container.appendChild(createPreviewFallbackMessage());
+		return;
+	}
+
+	const safe_url = resolveSafeAttachmentUrl(url);
+	if (!safe_url) {
+		dom_container.appendChild(createPreviewFallbackMessage());
+		return;
+	}
+
+	const lower_url = safe_url.toLowerCase();
+
+	if (lower_url.endsWith(".pdf")) {
+		const iframe = document.createElement("iframe");
+		iframe.src = safe_url;
+		iframe.style.width = "100%";
+		iframe.style.height = `${height}px`;
+		iframe.style.border = "1px solid #d1d8dd";
+		iframe.style.borderRadius = "6px";
+		dom_container.appendChild(iframe);
+		return;
+	}
+
+	if (PREVIEW_IMAGE_EXTENSIONS.test(lower_url)) {
+		const frame = document.createElement("div");
+		frame.style.width = "100%";
+		frame.style.height = `${height}px`;
+		frame.style.border = "1px solid #d1d8dd";
+		frame.style.borderRadius = "8px";
+		frame.style.display = "flex";
+		frame.style.alignItems = "center";
+		frame.style.justifyContent = "center";
+		frame.style.background = "#f8f9fa";
+		frame.style.overflow = "hidden";
+
+		const img = document.createElement("img");
+		img.src = safe_url;
+		img.alt = "Attachment preview";
+		img.style.maxWidth = "100%";
+		img.style.maxHeight = "100%";
+		img.style.objectFit = "contain";
+		frame.appendChild(img);
+		dom_container.appendChild(frame);
+		return;
+	}
+
+	const link = document.createElement("a");
+	link.href = safe_url;
+	link.target = "_blank";
+	link.rel = "noopener noreferrer";
+	link.textContent = "View attachment";
+	dom_container.appendChild(link);
+}
+
+function resolveDomContainer(container) {
+	if (container instanceof HTMLElement) {
+		return container;
+	}
+	if (container && container[0] instanceof HTMLElement) {
+		return container[0];
+	}
+	return null;
 }
 
 // Child-table hooks: re-render companion preview whenever rows change
@@ -530,54 +920,77 @@ frappe.ui.form.on("Business Trip Companion", {
 	license: function (frm, cdt, cdn) { render_companions_preview(frm); },
 });
 
-function escapeHtml(unsafe) {
-	if (!unsafe) return "";
-	return String(unsafe)
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/"/g, "&quot;")
-		.replace(/'/g, "&#039;");
-}
-
 function render_companions_preview(frm) {
-	const field = frm.fields_dict["companions_docs_preview"];
-	if (!field || !field.$wrapper) return;
-
-	const rows = frm.doc.additional_travelers || [];
-	if (!rows.length) {
-		field.$wrapper.empty();
+	const field = frm.fields_dict.companions_docs_preview;
+	if (!field || !field.$wrapper) {
 		return;
 	}
 
-	let html = "";
+	ensure_preview_cache(frm);
+	const rows = frm.doc.additional_travelers || [];
+	const signature = get_companions_preview_signature(rows);
+
+	if (frm.__companions_preview_signature === signature) {
+		return;
+	}
+
+	const wrapper = field.$wrapper[0];
+	field.$wrapper.empty();
+
+	if (!rows.length) {
+		frm.__companions_preview_signature = signature;
+		return;
+	}
+
+	const doc_fields = [
+		{ key: "passport", label: "Passport" },
+		{ key: "personal_id", label: "Personal ID" },
+		{ key: "license", label: "License" },
+	];
+
 	rows.forEach((row, idx) => {
-		const displayName = (row.first_name || row.last_name)
-			? `${escapeHtml(row.first_name || "")} ${escapeHtml(row.last_name || "")}`.trim()
-			: `Companion ${idx + 1}`;
+		const card = document.createElement("div");
+		card.style.marginBottom = "14px";
+		card.style.padding = "10px";
+		card.style.border = "1px solid #e9ecef";
+		card.style.borderRadius = "6px";
 
-		html += `<div style="margin-bottom:14px;padding:10px;border:1px solid #e9ecef;border-radius:6px">`;
-		html += `<div style="text-align:center; font-size:24px; line-height:1.2; font-weight:800;margin-bottom:10px; margin-top:10px"">Documents for ${displayName}</div>`;
+		const title = document.createElement("div");
+		title.style.textAlign = "center";
+		title.style.fontSize = "24px";
+		title.style.lineHeight = "1.2";
+		title.style.fontWeight = "800";
+		title.style.marginBottom = "10px";
+		title.style.marginTop = "10px";
+		if (row.first_name || row.last_name) {
+			title.textContent = `Documents for ${`${row.first_name || ""} ${row.last_name || ""}`.trim()}`;
+		} else {
+			title.textContent = `Documents for Companion ${idx + 1}`;
+		}
+		card.appendChild(title);
 
-		const docFields = [
-			{ key: "passport", label: "Passport" },
-			{ key: "personal_id", label: "Personal ID" },
-			{ key: "license", label: "License" },
-		];
-
-		docFields.forEach((f) => {
-			const url = row[f.key];
+		doc_fields.forEach((doc_field) => {
+			const url = row[doc_field.key];
 			if (!url) {
 				return;
 			}
-			html += `<div style="margin-bottom:10px">`;
-			html += `<div style="font-size:1.2rem; font-weight:700;margin-bottom:6px">${f.label}</div>`;
-			html += get_attachment_preview_html(url, 300);
-			html += `</div>`;
+
+			const section = document.createElement("div");
+			section.style.marginBottom = "10px";
+
+			const label = document.createElement("div");
+			label.style.fontSize = "1.2rem";
+			label.style.fontWeight = "700";
+			label.style.marginBottom = "6px";
+			label.textContent = doc_field.label;
+			section.appendChild(label);
+
+			appendAttachmentPreview(section, url, 300);
+			card.appendChild(section);
 		});
 
-		html += `</div>`;
+		wrapper.appendChild(card);
 	});
 
-	field.$wrapper.html(html);
+	frm.__companions_preview_signature = signature;
 }

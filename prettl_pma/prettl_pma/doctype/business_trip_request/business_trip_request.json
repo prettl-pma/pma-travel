@@ -102,7 +102,7 @@
   "rent_car_booking_update",
   "rent_car_booking_attachment",
   "column_break_wjtq",
-  "rent_car_booking_attachemnt_preview"
+  "rent_car_booking_attachment_preview"
  ],
  "fields": [
   {
@@ -665,9 +665,9 @@
   },
   {
    "depends_on": "eval.doc.rent_car_booking_attachment",
-   "fieldname": "rent_car_booking_attachemnt_preview",
+   "fieldname": "rent_car_booking_attachment_preview",
    "fieldtype": "HTML",
-   "label": "Rent Car Booking Attachemnt Preview"
+   "label": "Rent Car Booking Attachment Preview"
   },
   {
    "fieldname": "hotel_booking_done",
