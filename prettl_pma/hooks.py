@@ -35,7 +35,8 @@ fixtures = [
         "Travel Visa Settings"
     ]]]},
     {"dt": "Notification", "filters": [["name", "in", [
-        "Notification for HOD for BTR Approval"
+        "Notification for HOD for BTR Approval",
+        "Notification for TM for BTR Booking"
     ]]]}
 ]
 

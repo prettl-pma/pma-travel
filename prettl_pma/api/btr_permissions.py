@@ -14,6 +14,7 @@ def get_permission_query_conditions(user):
     │ Role            │ Rows visible                                          │
     ├─────────────────┼───────────────────────────────────────────────────────┤
     │ Administrator   │ All (no extra filter; Frappe grants full access)      │
+    │ System Manager  │ All (same unrestricted list access as Administrator)  │
     │ Employee        │ Own documents only (owner = current user)             │
     │ Expense Approver│ Docs where expense_approver = current user,           │
     │                 │ excluding Draft state                                 │
@@ -21,18 +22,12 @@ def get_permission_query_conditions(user):
     │                 │ "Booking Completed" state (regardless of owner)       │
     │ Other roles     │ No row-level filter added here — access is governed   │
     │                 │ entirely by the Role Permission Manager.              │
-    │                 │ If the Role Permission Manager grants "read" on BTR   │
-    │                 │ to a role (e.g. System Manager), those users will see │
-    │                 │ all rows.  Tighten Role Permission Manager entries if  │
-    │                 │ that is undesired rather than adding deny-all here.   │
     └─────────────────┴───────────────────────────────────────────────────────┘
 
     Why not return "1=0" (deny-all) for unknown roles?
-    Frappe's own admin roles (System Manager, Administrator alias accounts)
-    legitimately need unrestricted access for support and configuration.
-    A deny-all fallback would silently block them at the list-view level while
-    still allowing form-level access, producing confusing empty list views.
-    The Role Permission Manager is the correct place to restrict those roles.
+    Returning deny-all would silently empty the list for any role that is not
+    handled above, even when Role Permission Manager grants read. Leave the
+    fallback empty so DocPerm remains the source of truth for other roles.
     """
     if not user:
         user = frappe.session.user
@@ -42,6 +37,11 @@ def get_permission_query_conditions(user):
         return ""
 
     roles = frappe.get_roles(user)
+
+    # System Manager: unrestricted list access (same as Administrator), even if
+    # the user also has Employee / Expense Approver / Travel Manager.
+    if "System Manager" in roles:
+        return ""
 
     is_approver = "Expense Approver" in roles
     is_employee = "Employee" in roles
