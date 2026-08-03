@@ -220,11 +220,11 @@ async function open_policy_dialog(frm, policy_urls) {
 	// Lock closing and show the dialog before filling content.
 	allow_dialog_close(d, false);
 	d.show();
-	set_dialog_width(d);
-	set_dialog_spacing(d);
+	apply_policy_dialog_layout(d);
 	set_policy_hint(d);
 	initialize_dialog_controls(d);
 	bind_language_change(d, policy_urls, frm);
+	bind_policy_dialog_resize(d);
 
 	const initial_lang = pick_available_lang(policy_urls, d.get_value("lang"));
 	if (!initial_lang) {
@@ -241,6 +241,7 @@ async function open_policy_dialog(frm, policy_urls) {
 
 	d.$wrapper.on("hidden.bs.modal", () => {
 		frm.__policy_dialog_open = false;
+		unbind_policy_dialog_resize(d);
 		// Release PDF.js worker memory when the dialog is fully dismissed.
 		cleanup_policy_viewer(d);
 	});
@@ -279,12 +280,21 @@ function reset_acceptance_gate(d) {
 	d.get_primary_btn().prop("disabled", true);
 }
 
-const POLICY_PDF_SCALE = 1.2;
+const POLICY_PDF_MAX_FIT_SCALE = 1.5;
 const POLICY_LAZY_SCROLL_THRESHOLD = 200;
+const POLICY_VIEWER_H_PAD = 16;
+const POLICY_ZOOM_MIN = 0.75;
+const POLICY_ZOOM_MAX = 3;
 
 function cleanup_policy_viewer(d) {
 	if (d.__policy_container && d.__policy_scroll_handler) {
 		d.__policy_container.removeEventListener("scroll", d.__policy_scroll_handler);
+	}
+	if (d.__policy_pinch_cleanup) {
+		d.__policy_pinch_cleanup();
+	}
+	if (d.__policy_resize_observer) {
+		d.__policy_resize_observer.disconnect();
 	}
 	// Destroy the PDF document to release the PDF.js worker memory.
 	// This must happen before nulling state so we still have the reference.
@@ -292,21 +302,111 @@ function cleanup_policy_viewer(d) {
 		d.__policy_state.pdf.destroy().catch(() => {});
 	}
 	d.__policy_scroll_handler = null;
+	d.__policy_pinch_cleanup = null;
+	d.__policy_resize_observer = null;
 	d.__policy_container = null;
 	d.__policy_state = null;
 }
 
-async function render_policy_page(pdf, page_num, scale = POLICY_PDF_SCALE) {
+function get_default_policy_zoom() {
+	return (window.innerWidth || 0) < 768 ? 1.5 : 1;
+}
+
+function clamp_policy_zoom(zoom) {
+	return Math.min(POLICY_ZOOM_MAX, Math.max(POLICY_ZOOM_MIN, zoom));
+}
+
+function get_policy_fit_scale(page, container) {
+	const base = page.getViewport({ scale: 1 });
+	const available = Math.max(
+		(container.clientWidth || 0) - POLICY_VIEWER_H_PAD,
+		120
+	);
+	return Math.min(available / base.width, POLICY_PDF_MAX_FIT_SCALE);
+}
+
+async function render_policy_page(pdf, page_num, container, zoom = 1) {
 	const page = await pdf.getPage(page_num);
-	const viewport = page.getViewport({ scale });
+	const fit = get_policy_fit_scale(page, container);
+	const logical_scale = fit * zoom;
+	const dpr = Math.min(window.devicePixelRatio || 1, 2);
+	const viewport = page.getViewport({ scale: logical_scale * dpr });
+	const css_viewport = page.getViewport({ scale: logical_scale });
 	const canvas = document.createElement("canvas");
 	const context = canvas.getContext("2d");
-	canvas.height = viewport.height;
 	canvas.width = viewport.width;
+	canvas.height = viewport.height;
 	canvas.style.display = "block";
+	canvas.style.width = `${css_viewport.width}px`;
+	canvas.style.height = `${css_viewport.height}px`;
+	canvas.style.maxWidth = "none";
 	canvas.style.margin = "0 auto 12px";
 	await page.render({ canvasContext: context, viewport }).promise;
 	return canvas;
+}
+
+function get_policy_viewer_height() {
+	const vh = window.innerHeight || 800;
+	if (vh < 560) {
+		return Math.max(220, Math.floor(vh * 0.45));
+	}
+	if (vh < 760) {
+		return Math.max(280, Math.floor(vh * 0.5));
+	}
+	return 400;
+}
+
+function bind_policy_pinch_zoom(d, container) {
+	let start_distance = 0;
+	let start_zoom = 1;
+	let pinch_timer = null;
+
+	const distance = (touches) => {
+		const [a, b] = touches;
+		const dx = a.clientX - b.clientX;
+		const dy = a.clientY - b.clientY;
+		return Math.hypot(dx, dy);
+	};
+
+	const on_start = (e) => {
+		if (e.touches.length === 2) {
+			start_distance = distance(e.touches);
+			start_zoom = d.__policy_state?.zoom || 1;
+		}
+	};
+	const on_move = (e) => {
+		if (e.touches.length !== 2 || !start_distance || !d.__policy_state) {
+			return;
+		}
+		e.preventDefault();
+		const ratio = distance(e.touches) / start_distance;
+		d.__policy_state.zoom = clamp_policy_zoom(start_zoom * ratio);
+		d.__policy_state.user_zoomed = true;
+		clearTimeout(pinch_timer);
+		pinch_timer = setTimeout(() => {
+			reresize_rendered_policy_pages(d, container, true);
+		}, 120);
+	};
+	const on_end = () => {
+		start_distance = 0;
+		clearTimeout(pinch_timer);
+		if (d.__policy_state?.user_zoomed) {
+			reresize_rendered_policy_pages(d, container, true);
+		}
+	};
+
+	container.addEventListener("touchstart", on_start, { passive: true });
+	container.addEventListener("touchmove", on_move, { passive: false });
+	container.addEventListener("touchend", on_end);
+	container.addEventListener("touchcancel", on_end);
+
+	d.__policy_pinch_cleanup = () => {
+		clearTimeout(pinch_timer);
+		container.removeEventListener("touchstart", on_start);
+		container.removeEventListener("touchmove", on_move);
+		container.removeEventListener("touchend", on_end);
+		container.removeEventListener("touchcancel", on_end);
+	};
 }
 
 function are_all_policy_pages_rendered(state) {
@@ -381,7 +481,12 @@ async function render_next_policy_page(d, container) {
 	const page_num = state.next_page;
 
 	try {
-		const canvas = await render_policy_page(state.pdf, page_num);
+		const canvas = await render_policy_page(
+			state.pdf,
+			page_num,
+			container,
+			state.zoom || 1
+		);
 		if (d.__render_id !== state.render_id) {
 			return false;
 		}
@@ -392,6 +497,55 @@ async function render_next_policy_page(d, container) {
 	} finally {
 		state.rendering = false;
 		update_policy_footer(d, container);
+	}
+}
+
+async function reresize_rendered_policy_pages(d, container, force = false) {
+	const state = d.__policy_state;
+	if (!state || !state.pdf || state.rendering) {
+		return;
+	}
+	if (d.__render_id !== state.render_id) {
+		return;
+	}
+
+	const pages_rendered = state.next_page - 1;
+	if (pages_rendered < 1) {
+		return;
+	}
+
+	const width = container.clientWidth;
+	if (!force && width && width === state.last_fit_width) {
+		return;
+	}
+
+	state.rendering = true;
+	try {
+		const scroll_ratio =
+			container.scrollHeight > 0
+				? container.scrollTop / container.scrollHeight
+				: 0;
+		container.querySelectorAll("canvas").forEach((el) => el.remove());
+
+		for (let page_num = 1; page_num <= pages_rendered; page_num++) {
+			if (d.__render_id !== state.render_id) {
+				return;
+			}
+			const canvas = await render_policy_page(
+				state.pdf,
+				page_num,
+				container,
+				state.zoom || 1
+			);
+			container.insertBefore(canvas, get_or_create_policy_footer(container));
+		}
+
+		state.last_fit_width = container.clientWidth;
+		container.scrollTop = scroll_ratio * container.scrollHeight;
+	} finally {
+		state.rendering = false;
+		update_policy_footer(d, container);
+		update_policy_accept_gate(d, container);
 	}
 }
 
@@ -430,6 +584,18 @@ function setup_policy_lazy_scroll(d, container) {
 	d.__policy_scroll_handler = handler;
 	d.__policy_container = container;
 	container.addEventListener("scroll", handler);
+	bind_policy_pinch_zoom(d, container);
+
+	if (typeof ResizeObserver !== "undefined") {
+		let resize_timer = null;
+		d.__policy_resize_observer = new ResizeObserver(() => {
+			clearTimeout(resize_timer);
+			resize_timer = setTimeout(() => {
+				reresize_rendered_policy_pages(d, container);
+			}, 150);
+		});
+		d.__policy_resize_observer.observe(container);
+	}
 }
 
 async function render_policy_for_lang(d, policy_urls, lang) {
@@ -452,18 +618,23 @@ async function render_policy_for_lang(d, policy_urls, lang) {
 		return;
 	}
 
-	// Create a scrollable container for PDF pages.
+	// Create a scrollable container for PDF pages; height adapts to viewport.
 	const container = document.createElement("div");
-	container.style.height = "340px";
+	container.className = "prettl-policy-viewer";
+	container.style.height = `${get_policy_viewer_height()}px`;
 	container.style.overflow = "auto";
 	container.style.border = "1px solid #d1d8dd";
 	container.style.borderRadius = "6px";
 	container.style.padding = "8px";
+	container.style.boxSizing = "border-box";
+	container.style.maxWidth = "100%";
+	container.style.touchAction = "pan-x pan-y";
 
 	d.fields_dict.viewer.$wrapper.empty().append(container);
 
 	const render_id = Date.now();
 	d.__render_id = render_id;
+	const initial_zoom = get_default_policy_zoom();
 
 	try {
 		const pdf = await pdfjsLib.getDocument(safe_url).promise;
@@ -479,9 +650,17 @@ async function render_policy_for_lang(d, policy_urls, lang) {
 			next_page: 1,
 			num_pages: pdf.numPages,
 			rendering: false,
+			last_fit_width: container.clientWidth,
+			zoom: initial_zoom,
+			user_zoomed: false,
 		};
 
-		const first_canvas = await render_policy_page(pdf, 1);
+		const first_canvas = await render_policy_page(
+			pdf,
+			1,
+			container,
+			initial_zoom
+		);
 		if (d.__render_id !== render_id) {
 			// Superseded after page 1 rendered; state already cleaned up by the new render.
 			pdf.destroy().catch(() => {});
@@ -490,6 +669,7 @@ async function render_policy_for_lang(d, policy_urls, lang) {
 
 		container.appendChild(first_canvas);
 		d.__policy_state.next_page = 2;
+		d.__policy_state.last_fit_width = container.clientWidth;
 		get_or_create_policy_footer(container);
 		update_policy_footer(d, container);
 		setup_policy_lazy_scroll(d, container);
@@ -525,20 +705,86 @@ function allow_dialog_close(d, allow) {
 	d.$wrapper.find(".modal-header .btn-close, .modal-header .close").remove();
 }
 
-function set_dialog_width(d) {
-	const dialog = d.$wrapper.find(".modal-dialog");
-	// Set the modal width relative to the viewport.
-	dialog.css({
-		width: "60vw",
-		maxWidth: "60vw",
-		minWidth: "320px",
+function apply_policy_dialog_layout(d) {
+	const wrapper = d.$wrapper;
+	const dialog = wrapper.find(".modal-dialog");
+	const content = wrapper.find(".modal-content");
+	const body = wrapper.find(".modal-body");
+	const footer = wrapper.find(".modal-footer");
+	const narrow = (window.innerWidth || 0) < 576;
+
+	wrapper.addClass("prettl-policy-dialog");
+
+	wrapper.find(".modal-title").css({
+		fontSize: narrow ? "15px" : "",
+		lineHeight: "1.3",
+		whiteSpace: "normal",
+		wordBreak: "break-word",
+		paddingRight: "8px",
 	});
+
+	dialog.css({
+		width: "min(920px, calc(100vw - 24px))",
+		maxWidth: "min(920px, calc(100vw - 24px))",
+		minWidth: "0",
+		margin: "12px auto",
+	});
+
+	content.css({
+		maxHeight: "calc(100vh - 24px)",
+		display: "flex",
+		flexDirection: "column",
+		overflow: "hidden",
+	});
+
+	body.css({
+		paddingTop: "8px",
+		paddingLeft: narrow ? "12px" : "",
+		paddingRight: narrow ? "12px" : "",
+		overflowY: "auto",
+		flex: "1 1 auto",
+		minHeight: "0",
+	});
+
+	footer.css({
+		display: "flex",
+		flexWrap: "wrap",
+		gap: "8px",
+		justifyContent: narrow ? "stretch" : "flex-end",
+	});
+
+	footer.find(".btn").css({
+		flex: narrow ? "1 1 100%" : "",
+		width: narrow ? "100%" : "",
+		margin: narrow ? "0" : "",
+	});
+
+	const viewer = wrapper.find(".prettl-policy-viewer");
+	if (viewer.length) {
+		viewer.css("height", `${get_policy_viewer_height()}px`);
+	}
 }
 
-function set_dialog_spacing(d) {
-	const body = d.$wrapper.find(".modal-body");
-	// Reduce the gap below the header.
-	body.css("padding-top", "8px");
+function bind_policy_dialog_resize(d) {
+	unbind_policy_dialog_resize(d);
+	let timer = null;
+	d.__policy_window_resize = () => {
+		clearTimeout(timer);
+		timer = setTimeout(() => {
+			apply_policy_dialog_layout(d);
+			if (d.__policy_container) {
+				reresize_rendered_policy_pages(d, d.__policy_container);
+			}
+		}, 150);
+	};
+	$(window).on("resize.prettl_policy_dialog", d.__policy_window_resize);
+}
+
+function unbind_policy_dialog_resize(d) {
+	if (d.__policy_window_resize) {
+		$(window).off("resize.prettl_policy_dialog", d.__policy_window_resize);
+		d.__policy_window_resize = null;
+	}
 }
 
 function set_policy_hint(d) {
@@ -548,7 +794,7 @@ function set_policy_hint(d) {
 	}
 	// Insert the instruction line at the top of the dialog.
 	hint.$wrapper.html(
-		"<div style='padding:2px 0 8px;color:#4c5a67'>Please read full policy and accept it to move forward with your travel request.<br>(Bitte lesen Sie die vollständigen Richtlinien und akzeptieren Sie diese, um mit Ihrer Reiseanfrage fortzufahren.)</div>"
+		"<div style='padding:2px 0 8px;color:#4c5a67;line-height:1.4;word-break:break-word'>Please read full policy and accept it to move forward with your travel request.<br>(Bitte lesen Sie die vollständigen Richtlinien und akzeptieren Sie diese, um mit Ihrer Reiseanfrage fortzufahren.)</div>"
 	);
 }
 
