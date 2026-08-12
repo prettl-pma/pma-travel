@@ -218,7 +218,7 @@
   {
    "fieldname": "project",
    "fieldtype": "Data",
-   "label": "Project Name And Number (Projekt Name und Nummer)"
+   "label": "Project Name And Number (Projektname und -nummer)"
   },
   {
    "fieldname": "purpose_of_travel",
@@ -228,13 +228,13 @@
   {
    "fieldname": "departure_date",
    "fieldtype": "Date",
-   "label": "Departure Date (Abreisedatum)",
+   "label": "Departure Date (Abreisedatum or Hinreise)",
    "reqd": 1
   },
   {
    "fieldname": "arrival_date",
    "fieldtype": "Date",
-   "label": "Arrival Date (Ankunftsdatum)",
+   "label": "Return Date/Arrival Date (R\u00fcckreise)",
    "reqd": 1
   },
   {
@@ -245,7 +245,7 @@
    "default": "No (Nein)",
    "fieldname": "additional_person_travelling",
    "fieldtype": "Select",
-   "label": "Additional Person Travelling (Begleitpersonen)",
+   "label": "Additional Travelers (Zus\u00e4tzliche Reisende)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -379,7 +379,7 @@
    "default": "No (Nein)",
    "fieldname": "flight_2_required",
    "fieldtype": "Select",
-   "label": "Flight 2 Required? (Flug 1 ben\u00f6tigt)",
+   "label": "Flight 2 Required? (Flug 2 ben\u00f6tigt)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -425,7 +425,7 @@
    "description": "Image or Pdf (Bild oder PDF)",
    "fieldname": "passport",
    "fieldtype": "Attach",
-   "label": "Upload Passport (Reisepass Hochladen)",
+   "label": "Upload Passport (Reisepass hochladen)",
    "mandatory_depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\""
   },
   {
@@ -448,7 +448,7 @@
    "description": "Image or Pdf (Bild oder PDF)",
    "fieldname": "personal_id",
    "fieldtype": "Attach",
-   "label": "Upload Personal ID (Personal Ausweis Hochladen)",
+   "label": "Upload Personal ID (Personalausweis hochladen)",
    "mandatory_depends_on": "eval:doc.hotel_required==\"Yes (Ja)\""
   },
   {
@@ -471,7 +471,7 @@
    "description": "Image or Pdf (Bild oder PDF)",
    "fieldname": "license",
    "fieldtype": "Attach",
-   "label": "Upload License (F\u00fchrerschein Hochladen)",
+   "label": "Upload License (F\u00fchrerschein hochladen)",
    "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
   },
   {
@@ -491,7 +491,7 @@
    "description": "in Euros",
    "fieldname": "estimated_cost",
    "fieldtype": "Currency",
-   "label": "Estimated Cost For The Travel Per Person (Gesch\u00e4tze Reisekosten Pro Person)",
+   "label": "Estimated Cost For The Travel Per Person (Gesch\u00e4tzte Reisekosten pro Person)",
    "reqd": 1
   },
   {
@@ -508,7 +508,7 @@
    "description": "Visa regulations (Visum-Bestimmungen & Regelungen):",
    "fieldname": "visa_rules_ack",
    "fieldtype": "Check",
-   "label": "I have read the visa terms and conditions. (Ich habe gelesen Visum-Bestimmungen & Regelungen)"
+   "label": "I have read the visa terms and conditions. (Ich habe die Visumbestimmungen und Regelungen gelesen)"
   },
   {
    "fieldname": "visa_required",
@@ -702,7 +702,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-05-22 08:42:56.239368",
+ "modified": "2026-08-12 18:04:05.802467",
  "modified_by": "Administrator",
  "module": "Prettl PMA",
  "name": "Business Trip Request",

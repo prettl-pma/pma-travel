@@ -23,6 +23,10 @@ frappe.ui.form.on("Business Trip Request", {
 			ensure_policy_gate(frm);
 		}
 		render_all_attachment_previews(frm);
+		setup_tab_navigation(frm);
+	},
+	on_tab_change: function (frm) {
+		update_tab_navigation(frm);
 	},
 	hotel_attachment: function (frm) {
 		render_attachment_preview(frm, "hotel_attachment", "hotel_attachment_preview");
@@ -64,6 +68,94 @@ frappe.ui.form.on("Business Trip Request", {
 		render_companions_preview(frm);
 	},
 });
+
+function get_visible_btr_tabs(frm) {
+	// Only navigate tabs the current user can actually see.
+	// Booking Updates is typically hidden for users without permlevel 1
+	// (Travel Manager), so it is automatically excluded here.
+	return (frm.layout?.tabs || []).filter((tab) => !tab.hidden && !tab.is_hidden?.());
+}
+
+function get_active_tab_index(frm, tabs) {
+	const active = frm.get_active_tab?.();
+	if (!active) {
+		return 0;
+	}
+	const idx = tabs.findIndex(
+		(tab) => tab === active || tab.df?.fieldname === active.df?.fieldname
+	);
+	return idx >= 0 ? idx : 0;
+}
+
+function setup_tab_navigation(frm) {
+	if (!frm.layout?.tabs_content?.length) {
+		return;
+	}
+
+	let $nav = frm.$wrapper.find(".btr-tab-nav");
+	if (!$nav.length) {
+		$nav = $(`
+			<div class="btr-tab-nav" style="
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 12px;
+				margin-top: 12px;
+				padding: 12px 20px 8px;
+			">
+				<button type="button" class="btn btn-default btr-tab-prev">
+					${__("Previous")}
+				</button>
+				<button type="button" class="btn btn-primary btr-tab-next" style="margin-left: auto;">
+					${__("Next")}
+				</button>
+			</div>
+		`);
+		frm.layout.tabs_content.after($nav);
+
+		$nav.find(".btr-tab-prev").on("click", () => navigate_btr_tab(frm, -1));
+		$nav.find(".btr-tab-next").on("click", () => navigate_btr_tab(frm, 1));
+	}
+
+	update_tab_navigation(frm);
+}
+
+function navigate_btr_tab(frm, direction) {
+	const tabs = get_visible_btr_tabs(frm);
+	if (tabs.length < 2) {
+		return;
+	}
+
+	const idx = get_active_tab_index(frm, tabs);
+	const target = tabs[idx + direction];
+	if (!target) {
+		return;
+	}
+
+	target.set_active();
+	frm.layout?.tabs_content?.[0]?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+}
+
+function update_tab_navigation(frm) {
+	const $nav = frm.$wrapper.find(".btr-tab-nav");
+	if (!$nav.length) {
+		return;
+	}
+
+	const tabs = get_visible_btr_tabs(frm);
+	if (tabs.length < 2) {
+		$nav.hide();
+		return;
+	}
+
+	$nav.show();
+	const idx = get_active_tab_index(frm, tabs);
+	const is_first = idx <= 0;
+	const is_last = idx >= tabs.length - 1;
+
+	$nav.find(".btr-tab-prev").toggle(!is_first);
+	$nav.find(".btr-tab-next").toggle(!is_last);
+}
 
 async function ensure_policy_gate(frm) {
 	// Skip the dialog for existing or already accepted documents.

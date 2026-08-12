@@ -7,37 +7,38 @@ app_license = "mit"
 
 
 fixtures = [
-    {"dt": "Workflow", "filters": [["name", "in", ["BTR workflow"]]]},
-    {"dt": "Workflow State", "filters": [["name", "in", [
-        "Draft",
-        "Pending HOD Approval",
-        "Rejected",
-        "Approved by HOD",
-        "Booking Completed",
-        "Cancel",
-        "Cancelled"
-    ]]]},
-    {"dt": "Workflow Action Master", "filters": [["name", "in", [
-        "Submit",
-        "Approve",
-        "Reject",
-        "Request Cancel",
-        "Approval Cancel",
-        "Cancel",
-        "Mark Booking Completed"
-    ]]]},
-    {"dt": "Role", "filters": [["name", "in", [
-        "Travel Manager"
-    ]]]},
+    # {"dt": "Workflow", "filters": [["name", "in", ["BTR workflow"]]]},
+    # {"dt": "Workflow State", "filters": [["name", "in", [
+    #     "Draft",
+    #     "Pending HOD Approval",
+    #     "Rejected",
+    #     "Approved by HOD",
+    #     "Booking Completed",
+    #     "Cancel",
+    #     "Cancelled"
+    # ]]]},
+    # {"dt": "Workflow Action Master", "filters": [["name", "in", [
+    #     "Submit",
+    #     "Approve",
+    #     "Reject",
+    #     "Request Cancel",
+    #     "Approval Cancel",
+    #     "Cancel",
+    #     "Mark Booking Completed"
+    # ]]]},
+    # {"dt": "Role", "filters": [["name", "in", [
+    #     "Travel Manager"
+    # ]]]},
     {"dt": "Custom DocPerm", "filters": [["parent", "in", [
+        "Employee",
         "Business Trip Request",
         "Travel Policy Settings",
         "Travel Visa Settings"
     ]]]},
-    {"dt": "Notification", "filters": [["name", "in", [
-        "Notification for HOD for BTR Approval",
-        "Notification for TM for BTR Booking"
-    ]]]}
+    # {"dt": "Notification", "filters": [["name", "in", [
+    #     "Notification for HOD for BTR Approval",
+    #     "Notification for TM for BTR Booking"
+    # ]]]}
 ]
 
 # Apps
