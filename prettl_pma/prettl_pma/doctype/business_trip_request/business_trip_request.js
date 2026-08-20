@@ -24,6 +24,11 @@ frappe.ui.form.on("Business Trip Request", {
 		}
 		render_all_attachment_previews(frm);
 		setup_tab_navigation(frm);
+		setup_submit_cta(frm);
+	},
+	after_save: function (frm) {
+		// Reminder after save (e.g. after filling details) so employees don't leave it in Draft.
+		setup_submit_cta(frm, { force_reminder: true });
 	},
 	on_tab_change: function (frm) {
 		update_tab_navigation(frm);
@@ -68,6 +73,144 @@ frappe.ui.form.on("Business Trip Request", {
 		render_companions_preview(frm);
 	},
 });
+
+const BTR_SUBMIT_ACTION = "Submit";
+
+function setup_submit_cta(frm, opts = {}) {
+	bind_dirty_submit_guard(frm);
+
+	// Hide Submit while unsaved — avoids save+submit race that shows the Draft popup.
+	if (frm.is_new() || frm.doc.workflow_state !== "Draft" || frm.is_dirty()) {
+		clear_submit_cta(frm);
+		return;
+	}
+
+	if (frm.__btr_submitting) {
+		clear_submit_cta(frm);
+		return;
+	}
+
+	frappe.workflow.get_transitions(frm.doc).then((transitions) => {
+		// Re-check after async: state may have changed (e.g. Submit already applied).
+		if (
+			frm.__btr_submitting ||
+			frm.is_dirty() ||
+			frm.doc.workflow_state !== "Draft" ||
+			!can_submit_draft(frm, transitions)
+		) {
+			clear_submit_cta(frm);
+			return;
+		}
+
+		const $btn = frm.add_custom_button(__(BTR_SUBMIT_ACTION), () => {
+			submit_btr_for_approval(frm);
+		});
+		$btn.addClass("btn-primary");
+
+		show_draft_submit_reminder(frm, opts.force_reminder);
+	});
+}
+
+function bind_dirty_submit_guard(frm) {
+	if (frm.__btr_dirty_submit_bound) {
+		return;
+	}
+	frm.__btr_dirty_submit_bound = true;
+	frm.$wrapper.on("dirty.btr_submit", () => {
+		clear_submit_cta(frm);
+	});
+}
+
+function clear_submit_cta(frm) {
+	frm.remove_custom_button(__(BTR_SUBMIT_ACTION));
+}
+
+function can_submit_draft(frm, transitions) {
+	if (frm.is_dirty() || frm.doc.__unsaved === 1) {
+		return false;
+	}
+
+	return (transitions || []).some((transition) => {
+		if (transition.action !== BTR_SUBMIT_ACTION) {
+			return false;
+		}
+		if (!frappe.user_roles.includes(transition.allowed)) {
+			return false;
+		}
+		const user = frappe.session.user;
+		if (user === "Administrator" || transition.allow_self_approval || user !== frm.doc.owner) {
+			return true;
+		}
+		return false;
+	});
+}
+
+function show_draft_submit_reminder(frm, force = false) {
+	if (
+		frm.__btr_submitting ||
+		frm.__policy_dialog_open ||
+		frm.is_dirty() ||
+		frm.doc.workflow_state !== "Draft"
+	) {
+		return;
+	}
+	if (!force && frm.__btr_draft_reminder_shown) {
+		return;
+	}
+	frm.__btr_draft_reminder_shown = true;
+
+	const d = new frappe.ui.Dialog({
+		title: __("Submit your request"),
+		fields: [
+			{
+				fieldtype: "HTML",
+				options: `<p>${__(
+					"This Business Trip Request is still in Draft. Please submit it so your approver can review it."
+				)}</p>`,
+			},
+		],
+		primary_action_label: __(BTR_SUBMIT_ACTION),
+		primary_action: () => {
+			d.hide();
+			submit_btr_for_approval(frm);
+		},
+		secondary_action_label: __("Later"),
+		secondary_action: () => d.hide(),
+	});
+	d.show();
+}
+
+async function submit_btr_for_approval(frm) {
+	frm.__btr_submitting = true;
+	try {
+		if (frm.is_dirty()) {
+			await frm.save();
+		}
+
+		if (frm.states?.handle_workflow_action) {
+			frm.states.handle_workflow_action({ action: BTR_SUBMIT_ACTION });
+			return;
+		}
+
+		frappe.dom.freeze();
+		frm.selected_workflow_action = BTR_SUBMIT_ACTION;
+		try {
+			await frm.script_manager.trigger("before_workflow_action");
+			const doc = await frappe.xcall("frappe.model.workflow.apply_workflow", {
+				doc: frm.doc,
+				action: BTR_SUBMIT_ACTION,
+			});
+			frappe.model.sync(doc);
+			frm.refresh();
+			frm.selected_workflow_action = null;
+			await frm.script_manager.trigger("after_workflow_action");
+		} finally {
+			frappe.dom.unfreeze();
+		}
+	} finally {
+		frm.__btr_submitting = false;
+	}
+}
 
 function get_visible_btr_tabs(frm) {
 	// Only navigate tabs the current user can actually see.
