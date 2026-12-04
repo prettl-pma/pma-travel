@@ -420,14 +420,13 @@
    "fieldtype": "Section Break",
    "label": "Passport (Reisepass)"
   },
-  {
-   "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
-   "description": "Image or Pdf (Bild oder PDF)",
-   "fieldname": "passport",
-   "fieldtype": "Attach",
-   "label": "Upload Passport (Reisepass hochladen)",
-   "mandatory_depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\""
-  },
+{
+    "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
+    "description": "Image or Pdf (Bild oder PDF)",
+    "fieldname": "passport",
+    "fieldtype": "Attach",
+    "label": "Upload Passport (Reisepass hochladen)"
+},
   {
    "fieldname": "column_break_aaxs",
    "fieldtype": "Column Break"
