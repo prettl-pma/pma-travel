@@ -234,7 +234,7 @@
   {
    "fieldname": "arrival_date",
    "fieldtype": "Date",
-   "label": "Return Date/Arrival Date (R\u00fcckreise)",
+   "label": "Return Date/Arrival Date (Rückreise)",
    "reqd": 1
   },
   {
@@ -245,7 +245,7 @@
    "default": "No (Nein)",
    "fieldname": "additional_person_travelling",
    "fieldtype": "Select",
-   "label": "Additional Travelers (Zus\u00e4tzliche Reisende)",
+   "label": "Additional Travelers (Zusätzliche Reisende)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -257,7 +257,7 @@
    "default": "Yes (Ja)",
    "fieldname": "hotel_required",
    "fieldtype": "Select",
-   "label": "Hotel Required? (Hotel ben\u00f6tigt)",
+   "label": "Hotel Required? (Hotel benötigt)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -265,7 +265,7 @@
    "depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
    "fieldname": "additional_travelers",
    "fieldtype": "Table",
-   "label": "Additional Travelers (Zus\u00e4tzliche Reisende)",
+   "label": "Additional Travelers (Zusätzliche Reisende)",
    "mandatory_depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
    "options": "Business Trip Companion"
   },
@@ -290,7 +290,7 @@
    "default": "Yes (Ja)",
    "fieldname": "flight_required",
    "fieldtype": "Select",
-   "label": "Flight 1 Required? (Flug 1 ben\u00f6tigt)",
+   "label": "Flight 1 Required? (Flug 1 benötigt)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -298,7 +298,7 @@
    "default": "Yes (Ja)",
    "fieldname": "rent_car_required",
    "fieldtype": "Select",
-   "label": "Rent Car Required? (Mietwagen ben\u00f6tigt)",
+   "label": "Rent Car Required? (Mietwagen benötigt)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -333,7 +333,7 @@
   {
    "fieldname": "travel_preferences_tab",
    "fieldtype": "Tab Break",
-   "label": "Travel Preferences (Reisepr\u00e4ferenzen)"
+   "label": "Travel Preferences (Reisepräferenzen)"
   },
   {
    "fieldname": "section_break_shdw",
@@ -379,7 +379,7 @@
    "default": "No (Nein)",
    "fieldname": "flight_2_required",
    "fieldtype": "Select",
-   "label": "Flight 2 Required? (Flug 2 ben\u00f6tigt)",
+   "label": "Flight 2 Required? (Flug 2 benötigt)",
    "options": "Yes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -411,7 +411,7 @@
    "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
    "fieldname": "rent_car_details",
    "fieldtype": "Small Text",
-   "label": "Rent Car Details (Mietwagen Info : Abholung und R\u00fcckgabeort)",
+   "label": "Rent Car Details (Mietwagen Info : Abholung und Rückgabeort)",
    "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
   },
   {
@@ -420,13 +420,13 @@
    "fieldtype": "Section Break",
    "label": "Passport (Reisepass)"
   },
-{
-    "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
-    "description": "Image or Pdf (Bild oder PDF)",
-    "fieldname": "passport",
-    "fieldtype": "Attach",
-    "label": "Upload Passport (Reisepass hochladen)"
-},
+  {
+   "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
+   "description": "Image or Pdf (Bild oder PDF)",
+   "fieldname": "passport",
+   "fieldtype": "Attach",
+   "label": "Upload Passport (Reisepass hochladen)"
+  },
   {
    "fieldname": "column_break_aaxs",
    "fieldtype": "Column Break"
@@ -463,14 +463,14 @@
    "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
    "fieldname": "license_section",
    "fieldtype": "Section Break",
-   "label": "License (F\u00fchrerschein)"
+   "label": "License (Führerschein)"
   },
   {
    "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
    "description": "Image or Pdf (Bild oder PDF)",
    "fieldname": "license",
    "fieldtype": "Attach",
-   "label": "Upload License (F\u00fchrerschein hochladen)",
+   "label": "Upload License (Führerschein hochladen)",
    "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
   },
   {
@@ -490,7 +490,7 @@
    "description": "in Euros",
    "fieldname": "estimated_cost",
    "fieldtype": "Currency",
-   "label": "Estimated Cost For The Travel Per Person (Gesch\u00e4tzte Reisekosten pro Person)",
+   "label": "Estimated Cost For The Travel Per Person (Geschätzte Reisekosten pro Person)",
    "reqd": 1
   },
   {
@@ -512,7 +512,7 @@
   {
    "fieldname": "visa_required",
    "fieldtype": "Select",
-   "label": "Do I need a Visa? (Ben\u00f6tige ich ein Visum?)",
+   "label": "Do I need a Visa? (Benötige ich ein Visum?)",
    "options": "\nYes (Ja)\nNo (Nein)",
    "reqd": 1
   },
@@ -527,7 +527,7 @@
   {
    "fieldname": "additional_travellers_tab",
    "fieldtype": "Tab Break",
-   "label": "Additional Travellers (Zus\u00e4tzliche Reisende)"
+   "label": "Additional Travellers (Zusätzliche Reisende)"
   },
   {
    "fieldname": "section_break_uogg",
