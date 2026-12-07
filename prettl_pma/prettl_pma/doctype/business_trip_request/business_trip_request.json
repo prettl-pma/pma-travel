@@ -1,800 +1,732 @@
 {
-  "actions": [],
-  "allow_rename": 1,
-  "autoname": "BTR-.YYYY.-.#####",
-  "creation": "2026-05-07 09:24:47.809508",
-  "doctype": "DocType",
-  "engine": "InnoDB",
-  "field_order": [
-    "details_einzelheiten_tab",
-    "section_break_ybco",
-    "amended_from",
-    "policy_section",
-    "policy_language",
-    "policy_accepted",
-    "column_break_oday",
-    "policy_accepted_on",
-    "details_section",
-    "employee",
-    "mobile_number",
-    "project",
-    "departure_date",
-    "arrival_date",
-    "column_break_lnsx",
-    "company",
-    "expense_approver",
-    "email",
-    "miles_and_more_number",
-    "purpose_of_travel",
-    "travel_preferences_tab",
-    "flight_required",
-    "flight_europe",
-    "first_name",
-    "last_name",
-    "date_of_birth",
-    "gender",
-    "section_break_qqkk",
-    "flight_1_required",
-    "flight_1_details",
-    "flight_attachment",
-    "column_break_fpii",
-    "flight_attachment_preview",
-    "section_break_foib",
-    "flight_2_required",
-    "flight_2_details",
-    "flight_2_attachment",
-    "column_break_ybov",
-    "flight_2_attachment_preview",
-    "section_break_bxuu",
-    "hotel_required",
-    "hotel_details",
-    "hotel_attachment",
-    "column_break_xdwn",
-    "hotel_attachment_preview",
-    "section_break_shdw",
-    "rent_car_required",
-    "rent_car_details",
-    "rent_car_attachment",
-    "rent_car_attachment_preview",
-    "section_break_smed",
-    "estimated_cost",
-    "tab_3_tab",
-    "passport_section",
-    "passport",
-    "passport_number",
-    "passport_expiry_date",
-    "machine_readable_line",
-    "column_break_aaxs",
-    "passport_preview",
-    "personal_id_section",
-    "personal_id",
-    "column_break_aybd",
-    "personal_id_preview",
-    "license_section",
-    "license",
-    "column_break_oaek",
-    "license_preview",
-    "section_break_nbtl",
-    "visa_rules_ack",
-    "column_break_fusc",
-    "visa_required",
-    "additional_travellers_tab",
-    "section_break_ixwp",
-    "additional_person_travelling",
-    "additional_travelers",
-    "section_break_uogg",
-    "companions_docs_preview",
-    "booking_updates_tab",
-    "hotel_section",
-    "hotel_booking_done",
-    "hotel_booking_update",
-    "hotel_booking_attachment",
-    "column_break_ipne",
-    "hotel_booking_attachment_preview",
-    "flight_1_section",
-    "flight_1_booking_done",
-    "flight_1_booking_update",
-    "flight_1_booking_attachment",
-    "column_break_mlcz",
-    "flight_1_booking_attachment_preview",
-    "flight_2_section",
-    "flight_2_booking_done",
-    "flight_2_booking_update",
-    "flight_2_booking_attachment",
-    "column_break_dyei",
-    "flight_2_booking_attachment_preview",
-    "rent_car_section",
-    "rent_car_booking_done",
-    "rent_car_booking_update",
-    "rent_car_booking_attachment",
-    "column_break_wjtq",
-    "rent_car_booking_attachment_preview"
-  ],
-  "fields": [
-    {
-      "fieldname": "section_break_ybco",
-      "fieldtype": "Section Break"
-    },
-    {
-      "fieldname": "amended_from",
-      "fieldtype": "Link",
-      "label": "Amended From",
-      "no_copy": 1,
-      "options": "Business Trip Request",
-      "print_hide": 1,
-      "read_only": 1,
-      "search_index": 1
-    },
-    {
-      "fieldname": "policy_section",
-      "fieldtype": "Section Break",
-      "label": "Policy (Politik)"
-    },
-    {
-      "default": "EN",
-      "fieldname": "policy_language",
-      "fieldtype": "Select",
-      "in_list_view": 1,
-      "label": "Policy Language (Reiserichtlinie Sprache)",
-      "options": "EN\nDE",
-      "read_only": 1,
-      "reqd": 1
-    },
-    {
-      "default": "0",
-      "fieldname": "policy_accepted",
-      "fieldtype": "Check",
-      "hidden": 1,
-      "label": "policy_accepted"
-    },
-    {
-      "fieldname": "policy_accepted_on",
-      "fieldtype": "Datetime",
-      "label": "Policy Accepted On (Richtlinie akzeptiert am)",
-      "read_only": 1
-    },
-    {
-      "fieldname": "details_section",
-      "fieldtype": "Section Break",
-      "label": "Details (Einzelheiten)"
-    },
-    {
-      "fieldname": "employee",
-      "fieldtype": "Link",
-      "ignore_user_permissions": 1,
-      "label": "Employee Name (Mitarbeiter Name)",
-      "options": "Employee",
-      "reqd": 1
-    },
-    {
-      "fieldname": "column_break_oday",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fetch_from": "employee.first_name",
-      "fieldname": "first_name",
-      "fieldtype": "Data",
-      "label": "First Name (Vorname)",
-      "reqd": 0,
-      "depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\""
-    },
-    {
-      "fieldname": "column_break_lnsx",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fetch_from": "employee.company",
-      "fieldname": "company",
-      "fieldtype": "Link",
-      "label": "Company (Firma)",
-      "options": "Company",
-      "reqd": 1
-    },
-    {
-      "fetch_from": "employee.last_name",
-      "fieldname": "last_name",
-      "fieldtype": "Data",
-      "label": "Last Name (Nachname)",
-      "reqd": 0,
-      "depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\""
-    },
-    {
-      "fetch_from": "employee.date_of_birth",
-      "fieldname": "date_of_birth",
-      "fieldtype": "Date",
-      "label": "Date Of Birth (Geburtstag)",
-      "reqd": 0,
-      "depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\""
-    },
-    {
-      "fieldname": "gender",
-      "fieldtype": "Select",
-      "label": "Gender (Geschlecht)",
-      "options": "\nMale\nFemale\nOther",
-      "depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\" || doc.flight_europe==\"No (Nein)\"",
-      "reqd": 0
-    },
-    {
-      "fetch_from": "employee.company_email",
-      "fieldname": "email",
-      "fieldtype": "Data",
-      "label": "Email",
-      "reqd": 1
-    },
-    {
-      "fieldname": "mobile_number",
-      "fieldtype": "Phone",
-      "label": "Mobile Number (Handynummer)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "miles_and_more_number",
-      "fieldtype": "Data",
-      "label": "Miles And More Number (Miles and More Nummer)"
-    },
-    {
-      "fieldname": "project",
-      "fieldtype": "Data",
-      "label": "Project Name And Number (Projektname und -nummer)"
-    },
-    {
-      "fieldname": "purpose_of_travel",
-      "fieldtype": "Small Text",
-      "label": "Purpose Of Travel (Zweck der Reise)"
-    },
-    {
-      "fieldname": "departure_date",
-      "fieldtype": "Date",
-      "label": "Departure Date (Abreisedatum or Hinreise)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "arrival_date",
-      "fieldtype": "Date",
-      "label": "Return Date/Arrival Date (Rückreise)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "section_break_ixwp",
-      "fieldtype": "Section Break"
-    },
-    {
-      "default": "No (Nein)",
-      "fieldname": "additional_person_travelling",
-      "fieldtype": "Select",
-      "label": "Additional Travelers (Zusätzliche Reisende)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "section_break_qqkk",
-      "fieldtype": "Section Break"
-    },
-    {
-      "default": "Yes (Ja)",
-      "fieldname": "hotel_required",
-      "fieldtype": "Select",
-      "label": "Hotel Required? (Hotel benötigt)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
-    {
-      "depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
-      "fieldname": "additional_travelers",
-      "fieldtype": "Table",
-      "label": "Additional Travelers (Zusätzliche Reisende)",
-      "mandatory_depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
-      "options": "Business Trip Companion"
-    },
-    {
-      "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-      "description": "Image Only (Nur Bild)",
-      "fieldname": "hotel_attachment",
-      "fieldtype": "Attach Image",
-      "label": "Hotel Attachment (Hotel Referenz)"
-    },
-    {
-      "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\" && doc.hotel_attachment",
-      "fieldname": "hotel_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Hotel Attachment Preview"
-    },
-    {
-      "fieldname": "column_break_xdwn",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "Yes (Ja)",
-      "fieldname": "flight_required",
-      "fieldtype": "Select",
-      "label": "Flight Required? (Flug benötigt)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "flight_europe",
-      "fieldtype": "Select",
-      "label": "Flying within Europe (Flug innerhalb Europas)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
-      "reqd": 0
-    },
-    {
-      "default": "Yes (Ja)",
-      "fieldname": "rent_car_required",
-      "fieldtype": "Select",
-      "label": "Rent Car Required? (Mietwagen benötigt)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
-    {
-      "depends_on": "eval:doc.rent_car_required==\"Yes\"",
-      "description": "Image Only (Nur Bild)",
-      "fieldname": "rent_car_attachment",
-      "fieldtype": "Attach Image",
-      "hidden": 1,
-      "label": "Rent Car Attachment"
-    },
-    {
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" && doc.flight_attachment",
-      "fieldname": "flight_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Flight Attachment Preview"
-    },
-    {
-      "depends_on": "eval:doc.rent_car_required==\"Yes\" && doc.rent_car_attachment",
-      "fieldname": "rent_car_attachment_preview",
-      "fieldtype": "HTML",
-      "hidden": 1,
-      "label": "Rent Car Attachment Preview"
-    },
-    {
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
-      "description": "Image Only (Nur Bild)",
-      "fieldname": "flight_attachment",
-      "fieldtype": "Attach Image",
-      "label": "Flight 1 Attachment (Flug 1 Referenz)"
-    },
-    {
-      "fieldname": "travel_preferences_tab",
-      "fieldtype": "Tab Break",
-      "label": "Travel Preferences (Reisepräferenzen)"
-    },
-    {
-      "fieldname": "section_break_shdw",
-      "fieldtype": "Section Break"
-    },
-    {
-      "fieldname": "column_break_fpii",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "section_break_bxuu",
-      "fieldtype": "Section Break"
-    },
-    {
-      "fieldname": "tab_3_tab",
-      "fieldtype": "Tab Break",
-      "label": "Documents (Unterlagen)"
-    },
-    {
-      "fieldname": "details_einzelheiten_tab",
-      "fieldtype": "Tab Break",
-      "label": "Details (Einzelheiten)"
-    },
-    {
-      "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-      "fieldname": "hotel_details",
-      "fieldtype": "Small Text",
-      "label": "Hotel Details (Hotel Info)",
-      "mandatory_depends_on": "eval:doc.hotel_required==\"Yes (Ja)\""
-    },
-    {
-      "default": "No (Nein)",
-      "fieldname": "flight_1_required",
-      "fieldtype": "Select",
-      "label": "Flight 1 Required? (Flug 1 benötigt)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
- 
-    {
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
-      "fieldname": "flight_1_details",
-      "fieldtype": "Small Text",
-      "label": "Flight 1 Details (Flug 1 Info)",
-      "mandatory_depends_on": "eval:doc.flight_required==\"Yes (Ja)\""
-    },
-    {
-      "depends_on": "eval:doc.flight_1_required==\"Yes (Ja)\"",
-      "description": "Image Only (Nur Bild)",
-      "fieldname": "flight_1_attachment",
-      "fieldtype": "Attach Image",
-      "label": "Flight 1 Attachment (Flug 1 Referenz)"
-    },
-    {
-      "fieldname": "section_break_foib",
-      "fieldtype": "Section Break"
-    },
-    {
-      "default": "No (Nein)",
-      "fieldname": "flight_2_required",
-      "fieldtype": "Select",
-      "label": "Flight 2 Required? (Flug 2 benötigt)",
-      "options": "Yes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
-    {
-      "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\"",
-      "fieldname": "flight_2_details",
-      "fieldtype": "Small Text",
-      "label": "Flight 2 Details (Flug 2 Info)",
-      "mandatory_depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\""
-    },
-    {
-      "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\"",
-      "description": "Image Only (Nur Bild)",
-      "fieldname": "flight_2_attachment",
-      "fieldtype": "Attach Image",
-      "label": "Flight 2 Attachment (Flug 2 Referenz)"
-    },
-    {
-      "fieldname": "column_break_ybov",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\" && doc.flight_2_attachment",
-      "fieldname": "flight_2_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Flight 2 Attachment Preview"
-    },
-    {
-      "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-      "fieldname": "rent_car_details",
-      "fieldtype": "Small Text",
-      "label": "Rent Car Details (Mietwagen Info : Abholung und Rückgabeort)",
-      "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
-    },
-    {
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
-      "fieldname": "passport_section",
-      "fieldtype": "Section Break",
-      "label": "Passport (Reisepass)"
-    },
-    {
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "passport",
-      "fieldtype": "Attach",
-      "label": "Upload Passport (Reisepass hochladen)"
-    },
-    {
-      "fieldname": "passport_number",
-      "fieldtype": "Data",
-      "label": "Passport Number (Reisepassnummer)",
-      "depends_on": "eval:doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"No (Nein)\"",
-      "reqd": 0
-    },
-    {
-      "fieldname": "passport_expiry_date",
-      "fieldtype": "Date",
-      "label": "Passport Expiry Date (Ablaufdatum des Reisepasses)",
-      "depends_on": "eval:doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"No (Nein)\"",
-      "reqd": 0
-    },
-    {
-      "fieldname": "machine_readable_line",
-      "fieldtype": "Small Text",
-      "label": "Machine Readable Line (maschinenlesbare Zeile – bitte beide Zeilen vollständig wie im Reisepass eingeben)",
-      "description": "Enter both machine-readable lines exactly as printed in your passport. Use one line per row.",
-      "depends_on": "eval:doc.flight_europe==\"No (Nein)\"",
-      "mandatory_depends_on": "eval:doc.flight_europe==\"No (Nein)\"",
-      "reqd": 0
-    },
-    {
-      "fieldname": "column_break_aaxs",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "passport_preview",
-      "fieldtype": "HTML",
-      "label": "Passport Preview"
-    },
-    {
-      "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-      "fieldname": "personal_id_section",
-      "fieldtype": "Section Break",
-      "label": "Personal ID (Personalausweis)"
-    },
-    {
-      "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "personal_id",
-      "fieldtype": "Attach",
-      "label": "Upload Personal ID (Personalausweis hochladen)",
-      "mandatory_depends_on": "eval:doc.hotel_required==\"Yes (Ja)\""
-    },
-    {
-      "fieldname": "column_break_aybd",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "personal_id_preview",
-      "fieldtype": "HTML",
-      "label": "Personal ID Preview"
-    },
-    {
-      "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-      "fieldname": "license_section",
-      "fieldtype": "Section Break",
-      "label": "License (Führerschein)"
-    },
-    {
-      "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "license",
-      "fieldtype": "Attach",
-      "label": "Upload License (Führerschein hochladen)",
-      "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
-    },
-    {
-      "fieldname": "column_break_oaek",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "license_preview",
-      "fieldtype": "HTML",
-      "label": "License preview"
-    },
-    {
-      "fieldname": "section_break_smed",
-      "fieldtype": "Section Break"
-    },
-    {
-      "description": "in Euros",
-      "fieldname": "estimated_cost",
-      "fieldtype": "Currency",
-      "label": "Estimated Cost For The Travel Per Person (Geschätzte Reisekosten pro Person)",
-      "reqd": 1
-    },
-    {
-      "fieldname": "section_break_nbtl",
-      "fieldtype": "Section Break",
-      "label": "Visa (Visum)"
-    },
-    {
-      "fieldname": "column_break_fusc",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "0",
-      "description": "Visa regulations (Visum-Bestimmungen & Regelungen):",
-      "fieldname": "visa_rules_ack",
-      "fieldtype": "Check",
-      "label": "I have read the visa terms and conditions. (Ich habe die Visumbestimmungen und Regelungen gelesen)"
-    },
-    {
-      "fieldname": "visa_required",
-      "fieldtype": "Select",
-      "label": "Do I need a Visa? (Benötige ich ein Visum?)",
-      "options": "\nYes (Ja)\nNo (Nein)",
-      "reqd": 1
-    },
-    {
-      "fetch_from": "employee.expense_approver",
-      "fieldname": "expense_approver",
-      "fieldtype": "Link",
-      "label": "Request Approver (Antragsgenehmiger)",
-      "options": "User",
-      "read_only": 1
-    },
-    {
-      "fieldname": "additional_travellers_tab",
-      "fieldtype": "Tab Break",
-      "label": "Additional Travellers (Zusätzliche Reisende)"
-    },
-    {
-      "fieldname": "section_break_uogg",
-      "fieldtype": "Section Break"
-    },
-    {
-      "depends_on": "eval:doc.additional_person_travelling==\"Yes (Ja)\"",
-      "fieldname": "companions_docs_preview",
-      "fieldtype": "HTML",
-      "label": "companions_docs_preview"
-    },
-    {
-      "fieldname": "booking_updates_tab",
-      "fieldtype": "Tab Break",
-      "label": "Booking Updates (Buchung Aktualisierungen)"
-    },
-    {
-      "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-      "fieldname": "hotel_section",
-      "fieldtype": "Section Break",
-      "label": "Hotel"
-    },
-    {
-      "depends_on": "eval:doc.hotel_booking_done==\"Yes (Ja)\"",
-      "fieldname": "hotel_booking_update",
-      "fieldtype": "Small Text",
-      "label": "Hotel Booking Update (Aktualisierung der Hotelbuchung)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.hotel_booking_done==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "hotel_booking_attachment",
-      "fieldtype": "Attach",
-      "label": "Hotel Booking Attachment (Anhang zur Hotelbuchung)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
-      "fieldname": "flight_1_section",
-      "fieldtype": "Section Break",
-      "label": "Flight 1 (Flug 1)"
-    },
-    {
-      "depends_on": "eval:doc.flight_1_booking_done==\"Yes (Ja)\"",
-      "fieldname": "flight_1_booking_update",
-      "fieldtype": "Small Text",
-      "label": "Flight 1 Booking Update (Aktualisierung der Flugbuchung 1)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.flight_1_booking_done==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "flight_1_booking_attachment",
-      "fieldtype": "Attach",
-      "label": "Flight 1 Booking Attachment (Anhang zur Flugbuchung 1)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\"",
-      "fieldname": "flight_2_section",
-      "fieldtype": "Section Break",
-      "label": "Flight 2 (Flug 2)"
-    },
-    {
-      "depends_on": "eval:doc.flight_2_booking_done==\"Yes (Ja)\"",
-      "fieldname": "flight_2_booking_update",
-      "fieldtype": "Small Text",
-      "label": "Flight 2 Booking Update (Aktualisierung der Flugbuchung 2)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.flight_2_booking_done==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "flight_2_booking_attachment",
-      "fieldtype": "Attach",
-      "label": "Flight 2 Booking Attachment (Anhang zur Flugbuchung 2)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-      "fieldname": "rent_car_section",
-      "fieldtype": "Section Break",
-      "label": "Rent Car (Mietwagen)"
-    },
-    {
-      "depends_on": "eval:doc.rent_car_booking_done==\"Yes (Ja)\"",
-      "fieldname": "rent_car_booking_update",
-      "fieldtype": "Small Text",
-      "label": "Rent Car Booking Update (Aktualisierung der Mietwagenbuchung)",
-      "permlevel": 1
-    },
-    {
-      "depends_on": "eval:doc.rent_car_booking_done==\"Yes (Ja)\"",
-      "description": "Image or Pdf (Bild oder PDF)",
-      "fieldname": "rent_car_booking_attachment",
-      "fieldtype": "Attach",
-      "label": "Rent Car Booking Attachment (Anhang zur Mietwagenbuchung)",
-      "permlevel": 1
-    },
-    {
-      "fieldname": "column_break_ipne",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:doc.hotel_booking_attachment",
-      "fieldname": "hotel_booking_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Hotel Booking Attachment Preview"
-    },
-    {
-      "fieldname": "column_break_mlcz",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:doc.flight_1_booking_attachment",
-      "fieldname": "flight_1_booking_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Flight 1 Booking Attachment Preview"
-    },
-    {
-      "fieldname": "column_break_dyei",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval:doc.flight_2_booking_attachment",
-      "fieldname": "flight_2_booking_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Flight 2 Booking Attachment Preview"
-    },
-    {
-      "fieldname": "column_break_wjtq",
-      "fieldtype": "Column Break"
-    },
-    {
-      "depends_on": "eval.doc.rent_car_booking_attachment",
-      "fieldname": "rent_car_booking_attachment_preview",
-      "fieldtype": "HTML",
-      "label": "Rent Car Booking Attachment Preview"
-    },
-    {
-      "fieldname": "hotel_booking_done",
-      "fieldtype": "Select",
-      "label": "Hotel Booking Done?",
-      "options": "\nYes (Ja)\nNo (Nein)",
-      "permlevel": 1
-    },
-    {
-      "fieldname": "flight_1_booking_done",
-      "fieldtype": "Select",
-      "label": "Flight 1 Booking Done?",
-      "options": "\nYes (Ja)\nNo (Nein)",
-      "permlevel": 1
-    },
-    {
-      "fieldname": "flight_2_booking_done",
-      "fieldtype": "Select",
-      "label": "Flight 2 Booking Done?",
-      "options": "\nYes (Ja)\nNo (Nein)",
-      "permlevel": 1
-    },
-    {
-      "fieldname": "rent_car_booking_done",
-      "fieldtype": "Select",
-      "label": "Rent Car Booking Done?",
-      "options": "\nYes (Ja)\nNo (Nein)",
-      "permlevel": 1
-    }
-  ],
-  "grid_page_length": 50,
-  "index_web_pages_for_search": 1,
-  "is_submittable": 1,
-  "links": [],
-  "modified": "2026-08-14 18:23:59.182027",
-  "modified_by": "Administrator",
-  "module": "Prettl PMA",
-  "name": "Business Trip Request",
-  "naming_rule": "Expression",
-  "owner": "Administrator",
-  "permissions": [
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "export": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "System Manager",
-      "share": 1,
-      "submit": 1,
-      "write": 1
-    }
-  ],
-  "row_format": "Dynamic",
-  "rows_threshold_for_grid_search": 20,
-  "sort_field": "creation",
-  "sort_order": "DESC",
-  "states": []
+    "actions": [],
+    "allow_rename": 1,
+    "autoname": "BTR-.YYYY.-.#####",
+    "creation": "2026-05-07 09:24:47.809508",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "details_einzelheiten_tab",
+        "section_break_ybco",
+        "amended_from",
+        "policy_section",
+        "policy_language",
+        "policy_accepted",
+        "column_break_oday",
+        "policy_accepted_on",
+        "details_section",
+        "employee",
+        "mobile_number",
+        "project",
+        "departure_date",
+        "arrival_date",
+        "column_break_lnsx",
+        "company",
+        "expense_approver",
+        "email",
+        "miles_and_more_number",
+        "purpose_of_travel",
+        "travel_preferences_tab",
+        "section_break_qqkk",
+        "hotel_required",
+        "hotel_details",
+        "hotel_attachment",
+        "column_break_xdwn",
+        "hotel_attachment_preview",
+        "section_break_shdw",
+        "first_name",
+        "date_of_birth",
+        "last_name",
+        "gender",
+        "passport_number",
+        "expiry_date_of_passport",
+        "machine_readable_line ",
+        "flight_required",
+        "flying_within_europe",
+        "flight_1_required",
+        "flight_1_details",
+        "flight_attachment",
+        "column_break_fpii",
+        "flight_attachment_preview",
+        "section_break_foib",
+        "flight_2_required",
+        "flight_2_details",
+        "flight_2_attachment",
+        "column_break_ybov",
+        "flight_2_attachment_preview",
+        "section_break_bxuu",
+        "rent_car_required",
+        "rent_car_details",
+        "rent_car_attachment",
+        "rent_car_attachment_preview",
+        "section_break_smed",
+        "estimated_cost",
+        "tab_3_tab",
+        "passport_section",
+        "passport",
+        "column_break_aaxs",
+        "passport_preview",
+        "personal_id_section",
+        "personal_id",
+        "column_break_aybd",
+        "personal_id_preview",
+        "license_section",
+        "license",
+        "column_break_oaek",
+        "license_preview",
+        "section_break_nbtl",
+        "visa_rules_ack",
+        "column_break_fusc",
+        "visa_required",
+        "additional_travellers_tab",
+        "section_break_ixwp",
+        "additional_person_travelling",
+        "additional_travelers",
+        "section_break_uogg",
+        "companions_docs_preview",
+        "booking_updates_tab",
+        "hotel_section",
+        "hotel_booking_done",
+        "hotel_booking_update",
+        "hotel_booking_attachment",
+        "column_break_ipne",
+        "hotel_booking_attachment_preview",
+        "flight_1_section",
+        "flight_1_booking_done",
+        "flight_1_booking_update",
+        "flight_1_booking_attachment",
+        "column_break_mlcz",
+        "flight_1_booking_attachment_preview",
+        "flight_2_section",
+        "flight_2_booking_done",
+        "flight_2_booking_update",
+        "flight_2_booking_attachment",
+        "column_break_dyei",
+        "flight_2_booking_attachment_preview",
+        "rent_car_section",
+        "rent_car_booking_done",
+        "rent_car_booking_update",
+        "rent_car_booking_attachment",
+        "column_break_wjtq",
+        "rent_car_booking_attachment_preview"
+    ],
+    "fields": [
+        {
+            "fieldname": "section_break_ybco",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "amended_from",
+            "fieldtype": "Link",
+            "label": "Amended From",
+            "no_copy": 1,
+            "options": "Business Trip Request",
+            "print_hide": 1,
+            "read_only": 1,
+            "search_index": 1
+        },
+        {
+            "fieldname": "policy_section",
+            "fieldtype": "Section Break",
+            "label": "Policy (Politik)"
+        },
+        {
+            "default": "EN",
+            "fieldname": "policy_language",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "label": "Policy Language (Reiserichtlinie Sprache)",
+            "options": "EN\nDE",
+            "read_only": 1,
+            "reqd": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "policy_accepted",
+            "fieldtype": "Check",
+            "hidden": 1,
+            "label": "policy_accepted"
+        },
+        {
+            "fieldname": "policy_accepted_on",
+            "fieldtype": "Datetime",
+            "label": "Policy Accepted On (Richtlinie akzeptiert am)",
+            "read_only": 1
+        },
+        {
+            "fieldname": "details_section",
+            "fieldtype": "Section Break",
+            "label": "Details (Einzelheiten)"
+        },
+        {
+            "fieldname": "employee",
+            "fieldtype": "Link",
+            "ignore_user_permissions": 1,
+            "label": "Employee Name (Mitarbeiter Name)",
+            "options": "Employee",
+            "reqd": 1
+        },
+        {
+            "fieldname": "column_break_oday",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "column_break_lnsx",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fetch_from": "employee.company",
+            "fieldname": "company",
+            "fieldtype": "Link",
+            "label": "Company (Firma)",
+            "options": "Company",
+            "reqd": 1
+        },
+        {
+            "fetch_from": "employee.company_email",
+            "fieldname": "email",
+            "fieldtype": "Data",
+            "label": "Email",
+            "reqd": 1
+        },
+        {
+            "fieldname": "mobile_number",
+            "fieldtype": "Phone",
+            "label": "Mobile Number (Handynummer)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "miles_and_more_number",
+            "fieldtype": "Data",
+            "label": "Miles And More Number (Miles and More Nummer)"
+        },
+        {
+            "fieldname": "project",
+            "fieldtype": "Data",
+            "label": "Project Name And Number (Projektname und -nummer)"
+        },
+        {
+            "fieldname": "purpose_of_travel",
+            "fieldtype": "Small Text",
+            "label": "Purpose Of Travel (Zweck der Reise)"
+        },
+        {
+            "fieldname": "departure_date",
+            "fieldtype": "Date",
+            "label": "Departure Date (Abreisedatum or Hinreise)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "arrival_date",
+            "fieldtype": "Date",
+            "label": "Return Date/Arrival Date (R\u00fcckreise)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "section_break_ixwp",
+            "fieldtype": "Section Break"
+        },
+        {
+            "default": "No (Nein)",
+            "fieldname": "additional_person_travelling",
+            "fieldtype": "Select",
+            "label": "Additional Travelers (Zus\u00e4tzliche Reisende)",
+            "options": "Yes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "section_break_qqkk",
+            "fieldtype": "Section Break"
+        },
+        {
+            "default": "Please Select(Bitte auswahlen)",
+            "fieldname": "flight_required",
+            "fieldtype": "Select",
+            "label": "Flight Required? (Flug benotigt)",
+            "options": "\nPlease Select(Bitte auswahlen)\nYes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "default": "Yes (Ja)",
+            "fieldname": "hotel_required",
+            "fieldtype": "Select",
+            "label": "Hotel Required? (Hotel ben\u00f6tigt)",
+            "options": "Yes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
+            "fieldname": "additional_travelers",
+            "fieldtype": "Table",
+            "label": "Additional Travelers (Zus\u00e4tzliche Reisende)",
+            "mandatory_depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
+            "options": "Business Trip Companion"
+        },
+        {
+            "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
+            "description": "Image Only (Nur Bild)",
+            "fieldname": "hotel_attachment",
+            "fieldtype": "Attach Image",
+            "label": "Hotel Attachment (Hotel Referenz)"
+        },
+        {
+            "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\" && doc.hotel_attachment",
+            "fieldname": "hotel_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Hotel Attachment Preview"
+        },
+        {
+            "fieldname": "column_break_xdwn",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "Yes (Ja)",
+            "fieldname": "flight_1_required",
+            "fieldtype": "Select",
+            "label": "Flight 1 Required? (Flug 1 ben\u00f6tigt)",
+            "options": "Yes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "default": "Yes (Ja)",
+            "fieldname": "rent_car_required",
+            "fieldtype": "Select",
+            "label": "Rent Car Required? (Mietwagen ben\u00f6tigt)",
+            "options": "Yes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "depends_on": "eval:doc.rent_car_required==\"Yes\"",
+            "description": "Image Only (Nur Bild)",
+            "fieldname": "rent_car_attachment",
+            "fieldtype": "Attach Image",
+            "hidden": 1,
+            "label": "Rent Car Attachment"
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" && doc.flight_attachment",
+            "fieldname": "flight_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Flight Attachment Preview"
+        },
+        {
+            "depends_on": "eval:doc.rent_car_required==\"Yes\" && doc.rent_car_attachment",
+            "fieldname": "rent_car_attachment_preview",
+            "fieldtype": "HTML",
+            "hidden": 1,
+            "label": "Rent Car Attachment Preview"
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
+            "description": "Image Only (Nur Bild)",
+            "fieldname": "flight_attachment",
+            "fieldtype": "Attach Image",
+            "label": "Flight 1 Attachment (Flug 1 Referenz)"
+        },
+        {
+            "fieldname": "travel_preferences_tab",
+            "fieldtype": "Tab Break",
+            "label": "Travel Preferences (Reisepr\u00e4ferenzen)"
+        },
+        {
+            "fieldname": "section_break_shdw",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "column_break_fpii",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "section_break_bxuu",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "tab_3_tab",
+            "fieldtype": "Tab Break",
+            "label": "Documents (Unterlagen)"
+        },
+        {
+            "fieldname": "details_einzelheiten_tab",
+            "fieldtype": "Tab Break",
+            "label": "Details (Einzelheiten)"
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
+            "fieldname": "flying_within_europe",
+            "fieldtype": "Select",
+            "default": "Please Select",
+            "options": "\nPlease Select(Bitte auswahlen)\nYes (Ja)\nNo (Nein)",
+            "label": "Flying within Europe (Fliegen innerhalb Europas)",
+            "mandatory_depends_on": "eval:doc.flight_required=\"Yes (Ja)\""
+        },
+        {
+            "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
+            "fieldname": "hotel_details",
+            "fieldtype": "Small Text",
+            "label": "Hotel Details (Hotel Info)",
+            "mandatory_depends_on": "eval:doc.hotel_required==\"Yes (Ja)\""
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
+            "fieldname": "flight_1_details",
+            "fieldtype": "Small Text",
+            "label": "Flight 1 Details (Flug 1 Info)",
+            "mandatory_depends_on": "eval:doc.flight_required==\"Yes (Ja)\""
+        },
+        {
+            "fieldname": "section_break_foib",
+            "fieldtype": "Section Break"
+        },
+        {
+            "default": "No (Nein)",
+            "fieldname": "flight_2_required",
+            "fieldtype": "Select",
+            "label": "Flight 2 Required? (Flug 2 ben\u00f6tigt)",
+            "options": "Yes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\"",
+            "fieldname": "flight_2_details",
+            "fieldtype": "Small Text",
+            "label": "Flight 2 Details (Flug 2 Info)",
+            "mandatory_depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\""
+        },
+        {
+            "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\"",
+            "description": "Image Only (Nur Bild)",
+            "fieldname": "flight_2_attachment",
+            "fieldtype": "Attach Image",
+            "label": "Flight 2 Attachment (Flug 2 Referenz)"
+        },
+        {
+            "fieldname": "column_break_ybov",
+            "fieldtype": "Column Break"
+        },
+        {
+            "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\" && doc.flight_2_attachment",
+            "fieldname": "flight_2_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Flight 2 Attachment Preview"
+        },
+        {
+            "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
+            "fieldname": "rent_car_details",
+            "fieldtype": "Small Text",
+            "label": "Rent Car Details (Mietwagen Info : Abholung und R\u00fcckgabeort)",
+            "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
+            "fieldname": "passport_section",
+            "fieldtype": "Section Break",
+            "label": "Passport (Reisepass)"
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "passport",
+            "fieldtype": "Attach",
+            "label": "Upload Passport (Reisepass hochladen)"
+        },
+        {
+            "fieldname": "column_break_aaxs",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "passport_preview",
+            "fieldtype": "HTML",
+            "label": "Passport Preview"
+        },
+        {
+            "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
+            "fieldname": "personal_id_section",
+            "fieldtype": "Section Break",
+            "label": "Personal ID (Personalausweis)"
+        },
+        {
+            "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "personal_id",
+            "fieldtype": "Attach",
+            "label": "Upload Personal ID (Personalausweis hochladen)",
+            "mandatory_depends_on": "eval:doc.hotel_required==\"Yes (Ja)\""
+        },
+        {
+            "fieldname": "column_break_aybd",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "personal_id_preview",
+            "fieldtype": "HTML",
+            "label": "Personal ID Preview"
+        },
+        {
+            "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
+            "fieldname": "license_section",
+            "fieldtype": "Section Break",
+            "label": "License (F\u00fchrerschein)"
+        },
+        {
+            "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "license",
+            "fieldtype": "Attach",
+            "label": "Upload License (F\u00fchrerschein hochladen)",
+            "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
+        },
+        {
+            "fieldname": "column_break_oaek",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "license_preview",
+            "fieldtype": "HTML",
+            "label": "License preview"
+        },
+        {
+            "fieldname": "section_break_smed",
+            "fieldtype": "Section Break"
+        },
+        {
+            "description": "in Euros",
+            "fieldname": "estimated_cost",
+            "fieldtype": "Currency",
+            "label": "Estimated Cost For The Travel Per Person (Gesch\u00e4tzte Reisekosten pro Person)",
+            "reqd": 1
+        },
+        {
+            "fieldname": "section_break_nbtl",
+            "fieldtype": "Section Break",
+            "label": "Visa (Visum)"
+        },
+        {
+            "fieldname": "column_break_fusc",
+            "fieldtype": "Column Break"
+        },
+        {
+            "default": "0",
+            "description": "Visa regulations (Visum-Bestimmungen & Regelungen):",
+            "fieldname": "visa_rules_ack",
+            "fieldtype": "Check",
+            "label": "I have read the visa terms and conditions. (Ich habe die Visumbestimmungen und Regelungen gelesen)"
+        },
+        {
+            "fieldname": "visa_required",
+            "fieldtype": "Select",
+            "label": "Do I need a Visa? (Ben\u00f6tige ich ein Visum?)",
+            "options": "\nYes (Ja)\nNo (Nein)",
+            "reqd": 1
+        },
+        {
+            "fetch_from": "employee.expense_approver",
+            "fieldname": "expense_approver",
+            "fieldtype": "Link",
+            "label": "Request Approver (Antragsgenehmiger)",
+            "options": "User",
+            "read_only": 1
+        },
+        {
+            "fieldname": "additional_travellers_tab",
+            "fieldtype": "Tab Break",
+            "label": "Additional Travellers (Zus\u00e4tzliche Reisende)"
+        },
+        {
+            "fieldname": "section_break_uogg",
+            "fieldtype": "Section Break"
+        },
+        {
+            "depends_on": "eval:doc.additional_person_travelling==\"Yes (Ja)\"",
+            "fieldname": "companions_docs_preview",
+            "fieldtype": "HTML",
+            "label": "companions_docs_preview"
+        },
+        {
+            "fieldname": "booking_updates_tab",
+            "fieldtype": "Tab Break",
+            "label": "Booking Updates (Buchung Aktualisierungen)"
+        },
+        {
+            "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
+            "fieldname": "hotel_section",
+            "fieldtype": "Section Break",
+            "label": "Hotel"
+        },
+        {
+            "depends_on": "eval:doc.hotel_booking_done==\"Yes (Ja)\"",
+            "fieldname": "hotel_booking_update",
+            "fieldtype": "Small Text",
+            "label": "Hotel Booking Update (Aktualisierung der Hotelbuchung)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.hotel_booking_done==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "hotel_booking_attachment",
+            "fieldtype": "Attach",
+            "label": "Hotel Booking Attachment (Anhang zur Hotelbuchung)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
+            "fieldname": "flight_1_section",
+            "fieldtype": "Section Break",
+            "label": "Flight 1 (Flug 1)"
+        },
+        {
+            "depends_on": "eval:doc.flight_1_booking_done==\"Yes (Ja)\"",
+            "fieldname": "flight_1_booking_update",
+            "fieldtype": "Small Text",
+            "label": "Flight 1 Booking Update (Aktualisierung der Flugbuchung 1)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.flight_1_booking_done==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "flight_1_booking_attachment",
+            "fieldtype": "Attach",
+            "label": "Flight 1 Booking Attachment (Anhang zur Flugbuchung 1)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.flight_2_required==\"Yes (Ja)\"",
+            "fieldname": "flight_2_section",
+            "fieldtype": "Section Break",
+            "label": "Flight 2 (Flug 2)"
+        },
+        {
+            "depends_on": "eval:doc.flight_2_booking_done==\"Yes (Ja)\"",
+            "fieldname": "flight_2_booking_update",
+            "fieldtype": "Small Text",
+            "label": "Flight 2 Booking Update (Aktualisierung der Flugbuchung 2)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.flight_2_booking_done==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "flight_2_booking_attachment",
+            "fieldtype": "Attach",
+            "label": "Flight 2 Booking Attachment (Anhang zur Flugbuchung 2)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
+            "fieldname": "rent_car_section",
+            "fieldtype": "Section Break",
+            "label": "Rent Car (Mietwagen)"
+        },
+        {
+            "depends_on": "eval:doc.rent_car_booking_done==\"Yes (Ja)\"",
+            "fieldname": "rent_car_booking_update",
+            "fieldtype": "Small Text",
+            "label": "Rent Car Booking Update (Aktualisierung der Mietwagenbuchung)",
+            "permlevel": 1
+        },
+        {
+            "depends_on": "eval:doc.rent_car_booking_done==\"Yes (Ja)\"",
+            "description": "Image or Pdf (Bild oder PDF)",
+            "fieldname": "rent_car_booking_attachment",
+            "fieldtype": "Attach",
+            "label": "Rent Car Booking Attachment (Anhang zur Mietwagenbuchung)",
+            "permlevel": 1
+        },
+        {
+            "fieldname": "column_break_ipne",
+            "fieldtype": "Column Break"
+        },
+        {
+            "depends_on": "eval:doc.hotel_booking_attachment",
+            "fieldname": "hotel_booking_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Hotel Booking Attachment Preview"
+        },
+        {
+            "fieldname": "column_break_mlcz",
+            "fieldtype": "Column Break"
+        },
+        {
+            "depends_on": "eval:doc.flight_1_booking_attachment",
+            "fieldname": "flight_1_booking_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Flight 1 Booking Attachment Preview"
+        },
+        {
+            "fieldname": "column_break_dyei",
+            "fieldtype": "Column Break"
+        },
+        {
+            "depends_on": "eval:doc.flight_2_booking_attachment",
+            "fieldname": "flight_2_booking_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Flight 2 Booking Attachment Preview"
+        },
+        {
+            "fieldname": "column_break_wjtq",
+            "fieldtype": "Column Break"
+        },
+        {
+            "depends_on": "eval.doc.rent_car_booking_attachment",
+            "fieldname": "rent_car_booking_attachment_preview",
+            "fieldtype": "HTML",
+            "label": "Rent Car Booking Attachment Preview"
+        },
+        {
+            "fieldname": "hotel_booking_done",
+            "fieldtype": "Select",
+            "label": "Hotel Booking Done?",
+            "options": "\nYes (Ja)\nNo (Nein)",
+            "permlevel": 1
+        },
+        {
+            "fieldname": "flight_1_booking_done",
+            "fieldtype": "Select",
+            "label": "Flight 1 Booking Done?",
+            "options": "\nYes (Ja)\nNo (Nein)",
+            "permlevel": 1
+        },
+        {
+            "fieldname": "flight_2_booking_done",
+            "fieldtype": "Select",
+            "label": "Flight 2 Booking Done?",
+            "options": "\nYes (Ja)\nNo (Nein)",
+            "permlevel": 1
+        },
+        {
+            "fieldname": "rent_car_booking_done",
+            "fieldtype": "Select",
+            "label": "Rent Car Booking Done?",
+            "options": "\nYes (Ja)\nNo (Nein)",
+            "permlevel": 1
+        }
+    ],
+    "grid_page_length": 50,
+    "index_web_pages_for_search": 1,
+    "is_submittable": 1,
+    "links": [],
+    "modified": "2026-08-14 18:23:59.182027",
+    "modified_by": "Administrator",
+    "module": "Prettl PMA",
+    "name": "Business Trip Request",
+    "naming_rule": "Expression",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "submit": 1,
+            "write": 1
+        }
+    ],
+    "row_format": "Dynamic",
+    "rows_threshold_for_grid_search": 20,
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "states": []
 }
