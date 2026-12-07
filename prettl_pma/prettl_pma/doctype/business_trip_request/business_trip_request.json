@@ -226,18 +226,6 @@
    "label": "Purpose Of Travel (Zweck der Reise)"
   },
   {
-   "fieldname": "departure_date",
-   "fieldtype": "Date",
-   "label": "Departure Date (Abreisedatum or Hinreise)",
-   "reqd": 1
-  },
-  {
-   "fieldname": "arrival_date",
-   "fieldtype": "Date",
-   "label": "Return Date/Arrival Date (Rückreise)",
-   "reqd": 1
-  },
-  {
    "fieldname": "section_break_ixwp",
    "fieldtype": "Section Break"
   },
