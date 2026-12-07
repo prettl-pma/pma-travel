@@ -401,6 +401,11 @@
     "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
 },
   {
+    "fieldname": "section_break_bxuu",
+    "fieldtype": "Section Break",
+    "label": "Car (Mietwagen)"
+},
+  {
    "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
    "fieldname": "passport_section",
    "fieldtype": "Section Break",
