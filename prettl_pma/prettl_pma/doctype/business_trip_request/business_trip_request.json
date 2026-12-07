@@ -184,20 +184,6 @@
    "reqd": 1
   },
   {
-   "fetch_from": "employee.last_name",
-   "fieldname": "last_name",
-   "fieldtype": "Data",
-   "label": "Last Name (Nachname)",
-   "reqd": 0
-  },
-  {
-   "fetch_from": "employee.date_of_birth",
-   "fieldname": "date_of_birth",
-   "fieldtype": "Date",
-   "label": "Date Of Birth (Geburtstag)",
-   "reqd": 0
-  },
-  {
    "fetch_from": "employee.company_email",
    "fieldname": "email",
    "fieldtype": "Data",
@@ -240,6 +226,14 @@
   {
    "fieldname": "section_break_qqkk",
    "fieldtype": "Section Break"
+  },
+  {
+   "default": "Yes (Ja)",
+   "fieldname": "flight_required",
+   "fieldtype": "Select",
+   "label": "Flight Required? (Flight benötigt)",
+   "options": "Yes (Ja)\nNo (Nein)",
+   "reqd": 1
   },
   {
    "default": "Yes (Ja)",
@@ -352,6 +346,44 @@
    "label": "Hotel Details (Hotel Info)",
    "mandatory_depends_on": "eval:doc.hotel_required==\"Yes (Ja)\""
   },
+  {
+   "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
+   "default": "Yes (Ja)",
+   "fieldname": "flight_europe",
+   "fieldtype": "Select",
+   "label": "Flight within Europe (Flug innerhalb Europas)",
+   "mandatory_depends_on": "eval:doc.flight_required==\"Yes (Ja)\""
+   "options": "Yes (Ja)\nNo (Nein)"
+  },
+  {
+    "fetch_from": "employee.first_name",
+    "fieldname": "first_name",
+    "fieldtype": "Data",
+    "label": "First Name (Vorname)",
+    "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\""
+},
+  {
+    "fetch_from": "employee.last_name",
+    "fieldname": "last_name",
+    "fieldtype": "Data",
+    "label": "Last Name (Nachname)",
+    "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\""
+},
+  {
+    "fetch_from": "employee.date_of_birth",
+    "fieldname": "date_of_birth",
+    "fieldtype": "Date",
+    "label": "Date Of Birth (Geburtstag)",
+    "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\""
+},
+  {
+    "fetch_from": "employee.gender",
+    "fieldname": "gender",
+    "fieldtype": "Select",
+    "label": "Gender (Geschlecht)",
+    "mandatory_depends_on": "eval:doc.flight_europe==\"Yes (Ja)\"",
+    "options": "\nMale\nFemale\nOther"
+},
   {
    "depends_on": "eval:doc.flight_required==\"Yes (Ja)\"",
    "fieldname": "flight_1_details",
