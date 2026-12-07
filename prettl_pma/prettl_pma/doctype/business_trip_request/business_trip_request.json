@@ -20,7 +20,6 @@
   "project",
   "column_break_lnsx",
   "company",
-  "expense_approver",
   "email",
   "miles_and_more_number",
   "purpose_of_travel",
@@ -52,6 +51,8 @@
   "section_break_bxuu",
   "rent_car_required",
   "rent_car_details",
+  "departure_date",
+  "arrival_date",
   "rent_car_attachment",
   "rent_car_attachment_preview",
   "section_break_smed",
@@ -69,10 +70,13 @@
   "license",
   "column_break_oaek",
   "license_preview",
+  "section_break_smed",
+  "estimated_cost",
   "section_break_nbtl",
   "visa_rules_ack",
   "column_break_fusc",
   "visa_required",
+  "expense_approver",
   "additional_travellers_tab",
   "section_break_ixwp",
   "additional_person_travelling",
@@ -400,10 +404,17 @@
     "label": "Rent Car Details (Mietwagen Info : Abholung und Rückgabeort)",
     "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
 },
-  {
-    "fieldname": "section_break_bxuu",
-    "fieldtype": "Section Break",
-    "label": "Car (Mietwagen)"
+{
+    "fieldname": "departure_date",
+    "fieldtype": "Date",
+    "label": "Departure Date (Abreisedatum or Hinreise)",
+    "reqd": 1
+},
+{
+    "fieldname": "arrival_date",
+    "fieldtype": "Date",
+    "label": "Return Date/Arrival Date (Rückreise)",
+    "reqd": 1
 },
   {
    "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
