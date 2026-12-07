@@ -169,6 +169,7 @@
    "fieldname": "first_name",
    "fieldtype": "Data",
    "label": "First Name (Vorname)",
+   "reqd": 0
   },
   {
    "fieldname": "column_break_lnsx",
@@ -187,12 +188,14 @@
    "fieldname": "last_name",
    "fieldtype": "Data",
    "label": "Last Name (Nachname)",
+   "reqd": 0
   },
   {
    "fetch_from": "employee.date_of_birth",
    "fieldname": "date_of_birth",
    "fieldtype": "Date",
    "label": "Date Of Birth (Geburtstag)",
+   "reqd": 0
   },
   {
    "fetch_from": "employee.company_email",
@@ -221,6 +224,18 @@
    "fieldname": "purpose_of_travel",
    "fieldtype": "Small Text",
    "label": "Purpose Of Travel (Zweck der Reise)"
+  },
+  {
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "label": "Departure Date (Abreisedatum or Hinreise)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "arrival_date",
+   "fieldtype": "Date",
+   "label": "Return Date/Arrival Date (Rückreise)",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_ixwp",
