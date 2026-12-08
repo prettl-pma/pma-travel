@@ -359,9 +359,9 @@
 },
 {
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
-  "description": "Image Only (Nur Bild)",
+  "description": "Image / PDF (Bild / PDF)",
   "fieldname": "flight_attachment",
-  "fieldtype": "Attach Image",
+  "fieldtype": "Attach",
   "label": "Flight 1 Attachment (Flug 1 Referenz)"
 },
 {
@@ -490,9 +490,9 @@
 },
 {
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'",
-  "description": "Image Only (Nur Bild)",
+  "description": "Image / PDF (Bild / PDF)",
   "fieldname": "flight_2_attachment",
-  "fieldtype": "Attach Image",
+  "fieldtype": "Attach",
   "label": "Flight 2 Attachment (Flug 2 Referenz)"
 },
 {
