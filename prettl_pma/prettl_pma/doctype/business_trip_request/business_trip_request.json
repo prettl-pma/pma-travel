@@ -14,6 +14,9 @@
   "policy_accepted",
   "column_break_oday",
   "policy_accepted_on",
+  "data_security_regulation_language",
+  "data_security_regulation",
+  "data_security_regulation_accepted_on",
   "details_section",
   "employee",
   "mobile_number",
@@ -27,6 +30,9 @@
   "section_break_shdw",
   "flight_is_required",
   "flying_within_europe",
+  "checked_in_baggage_required",
+  "departure_airport",
+  "arrival_airport",
   "passport_first_name",
   "passport_last_name",
   "passport_date_of_birth",
@@ -41,6 +47,9 @@
   "flight_attachment_preview",
   "section_break_foib",
   "flight_2_required",
+  "flight_2_checked_in_baggage",
+  "flight_2_departure_airport",
+  "flight_2_arrival_airport",
   "flight_2_details",
   "flight_2_attachment",
   "column_break_ybov",
@@ -141,6 +150,16 @@
    "reqd": 1
   },
   {
+  "default": "EN",
+  "fieldname": "data_security_regulation_language",
+  "fieldtype": "Select",
+  "in_list_view": 1,
+  "label": "Data Security Regulation",
+  "options": "EN\nDE",
+  "read_only": 1,
+  "reqd": 1
+},
+  {
    "default": "0",
    "fieldname": "policy_accepted",
    "fieldtype": "Check",
@@ -153,6 +172,19 @@
    "label": "Policy Accepted On (Richtlinie akzeptiert am)",
    "read_only": 1
   },
+{
+  "default": "0",
+  "fieldname": "data_security_regulation",
+  "fieldtype": "Check",
+  "label": "I have read and accepted the Data Security Regulation",
+  "reqd": 1
+},
+{
+  "fieldname": "data_security_regulation_accepted_on",
+  "fieldtype": "Datetime",
+  "label": "Data Security Regulation Accepted On",
+  "read_only": 1
+},
   {
    "fieldname": "details_section",
    "fieldtype": "Section Break",
@@ -261,20 +293,6 @@
     "fieldtype": "Column Break"
 },
 {
-  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
-  "fieldname": "flight_1_details",
-  "fieldtype": "Small Text",
-  "label": "Flight 1 Details (Flug 1 Info)",
-  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
-},
-{
-  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
-  "fieldname": "flight_1_departure_date",
-  "fieldtype": "Date",
-  "label": "Flight 1 Departure Date (Flug 1 Abreisedatum)",
-  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
-},
-{
     "default": "Yes (Ja)",
     "fieldname": "rent_car_required",
     "fieldtype": "Select",
@@ -291,17 +309,53 @@
     "label": "Rent Car Attachment"
 },
 {
-  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_attachment",
-  "fieldname": "flight_attachment_preview",
-  "fieldtype": "HTML",
-  "label": "Flight 1 Attachment Preview"
-},
-{
     "depends_on": "eval:doc.rent_car_required==\"Yes\" && doc.rent_car_attachment",
     "fieldname": "rent_car_attachment_preview",
     "fieldtype": "HTML",
     "hidden": 1,
     "label": "Rent Car Attachment Preview"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
+  "fieldname": "flight_1_details",
+  "fieldtype": "Small Text",
+  "label": "Flight 1 Details (Flug 1 Info)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
+  "fieldname": "checked_in_baggage_required",
+  "fieldtype": "Select",
+  "label": "Checked-in Baggage Required?",
+  "options": "\nYes (Ja)\nNo (Nein)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
+  "fieldname": "departure_airport",
+  "fieldtype": "Data",
+  "label": "Departure Airport (Abflughafen)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
+  "fieldname": "arrival_airport",
+  "fieldtype": "Data",
+  "label": "Arrival Airport (Zielflughafen)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
+  "fieldname": "flight_1_departure_date",
+  "fieldtype": "Date",
+  "label": "Flight 1 Departure Date (Flug 1 Abreisedatum)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_attachment",
+  "fieldname": "flight_attachment_preview",
+  "fieldtype": "HTML",
+  "label": "Flight 1 Attachment Preview"
 },
 {
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
@@ -321,70 +375,72 @@
     "label": "Flight (Flug)"
 },
 {
-    "fieldname": "flight_is_required",
-    "fieldtype": "Select",
-    "label": "Flight Required? (Flug benötigt)",
-    "options": "Yes (Ja)\nNo (Nein)",
-    "reqd": 1
+  "default": "No (Nein)",
+  "fieldname": "flight_is_required",
+  "fieldtype": "Select",
+  "label": "Flight Required? (Flug benötigt)",
+  "options": "Yes (Ja)\nNo (Nein)",
+  "reqd": 1
 },
 {
-    "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
-    "fieldname": "flying_within_europe",
-    "fieldtype": "Select",
-    "label": "Flying Within Europe? (Flug innerhalb Europas)",
-    "options": "Yes (Ja)\nNo (Nein)",
-    "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
+  "default": "No (Nein)",
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
+  "fieldname": "flying_within_europe",
+  "fieldtype": "Select",
+  "label": "Flying Within Europe? (Flug innerhalb Europas)",
+  "options": "Yes (Ja)\nNo (Nein)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'",
+    "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
     "fieldname": "passport_first_name",
     "fieldtype": "Data",
     "label": "First Name (as in Passport)",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'"
+    "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'",
+    "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
     "fieldname": "passport_last_name",
     "fieldtype": "Data",
     "label": "Last Name (as in Passport)",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'"
+    "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'",
+    "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
     "fieldname": "passport_date_of_birth",
     "fieldtype": "Date",
     "label": "Date of Birth (Geburtsdatum)",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'"
+    "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'",
+    "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
     "fieldname": "passport_gender",
     "fieldtype": "Select",
     "label": "Gender (Geschlecht)",
     "options": "Male (Männlich)\nFemale (Weiblich)",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)'"
+    "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'No (Nein)'",
-    "fieldname": "passport_number",
-    "fieldtype": "Data",
-    "label": "Passport Number (Reisepassnummer)",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'No (Nein)'"
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'",
+  "fieldname": "passport_number",
+  "fieldtype": "Data",
+  "label": "Passport Number (Reisepassnummer)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'No (Nein)'",
-    "fieldname": "passport_expiry_date",
-    "fieldtype": "Date",
-    "label": "Expiry Date of Passport (Ablaufdatum des Reisepasses)",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'No (Nein)'"
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'",
+  "fieldname": "passport_expiry_date",
+  "fieldtype": "Date",
+  "label": "Expiry Date of Passport (Ablaufdatum des Reisepasses)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'"
 },
 {
-    "depends_on": "eval:doc.flying_within_europe == 'No (Nein)'",
-    "fieldname": "passport_mrz_line",
-    "fieldtype": "Data",
-    "label": "Machine Readable Line (Maschinenlesbare Zeile )",
-    "description": "Please enter the complete first line exactly as shown in your passport.",
-    "mandatory_depends_on": "eval:doc.flying_within_europe == 'No (Nein)'"
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'",
+  "fieldname": "passport_mrz_line",
+  "fieldtype": "Data",
+  "label": "Machine Readable Line (Maschinenlesbare Zeile)",
+  "description": "Please enter the complete first line exactly as shown in your passport.",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'"
 },
 {
     "fieldname": "column_break_fpii",
@@ -408,6 +464,28 @@
   "fieldname": "flight_2_details",
   "fieldtype": "Small Text",
   "label": "Flight 2 Details (Flug 2 Info)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'",
+  "fieldname": "flight_2_checked_in_baggage",
+  "fieldtype": "Select",
+  "label": "Flight 2 - Checked-in Baggage Required?",
+  "options": "\nYes (Ja)\nNo (Nein)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'",
+  "fieldname": "flight_2_departure_airport",
+  "fieldtype": "Data",
+  "label": "Flight 2 - Departure Airport (Abflughafen)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'",
+  "fieldname": "flight_2_arrival_airport",
+  "fieldtype": "Data",
+  "label": "Flight 2 - Arrival Airport (Zielflughafen)",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'"
 },
 {
