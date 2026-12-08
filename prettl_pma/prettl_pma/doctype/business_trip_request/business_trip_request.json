@@ -62,10 +62,17 @@
   "hotel_breakfast_required",
   "hotel_preferences",
   "section_break_bxuu",
-  "rent_car_required",
-  "rent_car_details",
   "flight_1_departure_date",
   "flight_2_departure_date",
+  "rent_car_required",
+  "car_pickup_location",
+  "car_dropoff_location",
+  "car_pickup_time",
+  "car_dropoff_time",
+  "car_transmission_preference",
+  "driver_license_number",
+  "national_id_number",
+  "rent_car_details",
   "rent_car_attachment",
   "rent_car_attachment_preview",
   "section_break_smed",
@@ -332,19 +339,68 @@
     "reqd": 1
 },
 {
-    "depends_on": "eval:doc.rent_car_required==\"Yes\"",
+    "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
     "description": "Image / PDF (Bild / PDF)",
     "fieldname": "rent_car_attachment",
-    "fieldtype": "Attach Image",
-    "hidden": 1,
+    "fieldtype": "Attach",
     "label": "Rent Car Attachment"
 },
 {
-    "depends_on": "eval:doc.rent_car_required==\"Yes\" && doc.rent_car_attachment",
+    "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\" && doc.rent_car_attachment",
     "fieldname": "rent_car_attachment_preview",
     "fieldtype": "HTML",
     "hidden": 1,
     "label": "Rent Car Attachment Preview"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "car_pickup_location",
+  "fieldtype": "Data",
+  "label": "Pick-up Location (Abholort)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "car_dropoff_location",
+  "fieldtype": "Data",
+  "label": "Drop-off Location (Rückgabeort)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "car_pickup_time",
+  "fieldtype": "Time",
+  "label": "Pick-up Time (Abholzeit)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "car_dropoff_time",
+  "fieldtype": "Time",
+  "label": "Drop-off Time (Rückgabezeit)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "car_transmission_preference",
+  "fieldtype": "Select",
+  "label": "Transmission Preference (Getriebepräferenz)",
+  "options": "Manual\nAutomatic",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "driver_license_number",
+  "fieldtype": "Data",
+  "label": "Driver License Number (Führerscheinnummer)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "fieldname": "national_id_number",
+  "fieldtype": "Data",
+  "label": "National ID Number (Personalausweisnummer)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
 },
 {
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
