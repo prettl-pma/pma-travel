@@ -439,7 +439,6 @@
   "fieldname": "passport_mrz_line",
   "fieldtype": "Data",
   "label": "Machine Readable Line (Maschinenlesbare Zeile)",
-  "description": "Please enter the complete first line exactly as shown in your passport.",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'"
 },
 {
