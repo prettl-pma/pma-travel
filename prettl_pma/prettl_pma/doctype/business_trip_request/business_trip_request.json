@@ -273,7 +273,7 @@
   "fieldtype": "Date",
   "label": "Flight 1 Departure Date (Flug 1 Abreisedatum)",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
-}
+},
 {
     "default": "Yes (Ja)",
     "fieldname": "rent_car_required",
