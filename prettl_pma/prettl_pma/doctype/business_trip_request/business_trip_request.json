@@ -395,14 +395,14 @@
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
   "fieldname": "passport_first_name",
   "fieldtype": "Data",
-  "label": "First Name (as in Passport)",
+  "label": "First Name as in Passport (Vorname wie im Reisepass)",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')",
   "fieldname": "passport_last_name",
   "fieldtype": "Data",
-  "label": "Last Name (as in Passport)",
+  "label": "Last Name as in Passport (Nachname wie im Reisepass)",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
