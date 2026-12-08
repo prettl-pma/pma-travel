@@ -279,9 +279,9 @@
 },
 {
   "depends_on": "eval:doc.hotel_required == 'Yes (Ja)'",
-  "description": "Image Only (Nur Bild)",
+  "description": "Image / PDF (Bild / PDF)",
   "fieldname": "hotel_attachment",
-  "fieldtype": "Attach Image",
+  "fieldtype": "Attach",
   "label": "Hotel Attachment (Hotel Referenz)",
   "mandatory_depends_on": "eval:doc.hotel_required == 'Yes (Ja)'"
 },
@@ -333,7 +333,7 @@
 },
 {
     "depends_on": "eval:doc.rent_car_required==\"Yes\"",
-    "description": "Image Only (Nur Bild)",
+    "description": "Image / PDF (Bild / PDF)",
     "fieldname": "rent_car_attachment",
     "fieldtype": "Attach Image",
     "hidden": 1,
