@@ -72,7 +72,6 @@
   "car_transmission_preference",
   "driver_license_number",
   "national_id_number",
-  "rent_car_details",
   "rent_car_attachment",
   "rent_car_attachment_preview",
   "section_break_smed",
@@ -318,7 +317,8 @@
   "fieldname": "hotel_breakfast_required",
   "fieldtype": "Select",
   "label": "Breakfast Required? (Frühstück benötigt)",
-  "options": "Yes (Ja)\nNo (Nein)"
+  "options": "Yes (Ja)\nNo (Nein)",
+  "mandatory_depends_on": "eval:doc.hotel_required == 'Yes (Ja)'"
 },
 {
   "depends_on": "eval:doc.hotel_required == 'Yes (Ja)'",
@@ -580,13 +580,6 @@
   "label": "Flight 2 Attachment Preview"
 },
 {
-    "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-    "fieldname": "rent_car_details",
-    "fieldtype": "Small Text",
-    "label": "Rent Car Details (Mietwagen Info : Abholung und Rückgabeort)",
-    "mandatory_depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\""
-},
-{
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'",
   "fieldname": "flight_2_departure_date",
   "fieldtype": "Date",
@@ -594,75 +587,69 @@
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flight_2_required == 'Yes (Ja)'"
 },
   {
-   "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
-   "fieldname": "passport_section",
-   "fieldtype": "Section Break",
-   "label": "Passport (Reisepass)"
-  },
-  {
-    "depends_on": "eval:doc.flight_required==\"Yes (Ja)\" || doc.flight_2_required==\"Yes (Ja)\"",
-    "description": "Image or Pdf (Bild oder PDF)",
-    "fieldname": "passport",
-    "fieldtype": "Attach",
-    "label": "Upload Passport (Reisepass hochladen)"
+  "fieldname": "passport_section",
+  "fieldtype": "Section Break",
+  "label": "Passport (Reisepass)"
 },
-  {
-   "fieldname": "column_break_aaxs",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "passport_preview",
-   "fieldtype": "HTML",
-   "label": "Passport Preview"
-  },
-  {
-   "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-   "fieldname": "personal_id_section",
-   "fieldtype": "Section Break",
-   "label": "Personal ID (Personalausweis)"
-  },
-  {
-   "depends_on": "eval:doc.hotel_required==\"Yes (Ja)\"",
-   "description": "Image or Pdf (Bild oder PDF)",
-   "fieldname": "personal_id",
-   "fieldtype": "Attach",
-   "label": "Upload Personal ID (Personalausweis hochladen)"
-  },
-  {
-   "fieldname": "column_break_aybd",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "personal_id_preview",
-   "fieldtype": "HTML",
-   "label": "Personal ID Preview"
-  },
-  {
-   "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-   "fieldname": "license_section",
-   "fieldtype": "Section Break",
-   "label": "License (F\u00fchrerschein)"
-  },
-  {
-   "depends_on": "eval:doc.rent_car_required==\"Yes (Ja)\"",
-   "description": "Image or Pdf (Bild oder PDF)",
-   "fieldname": "license",
-   "fieldtype": "Attach",
-   "label": "Upload License (F\u00fchrerschein hochladen)"
-  },
-  {
-   "fieldname": "column_break_oaek",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "license_preview",
-   "fieldtype": "HTML",
-   "label": "License preview"
-  },
-  {
-   "fieldname": "section_break_smed",
-   "fieldtype": "Section Break"
-  },
+{
+  "description": "Image or Pdf (Bild oder PDF)",
+  "fieldname": "passport",
+  "fieldtype": "Attach",
+  "label": "Upload Passport (Reisepass hochladen)"
+},
+{
+  "fieldname": "column_break_aaxs",
+  "fieldtype": "Column Break"
+},
+{
+  "fieldname": "passport_preview",
+  "fieldtype": "HTML",
+  "label": "Passport Preview"
+},
+{
+  "fieldname": "personal_id_section",
+  "fieldtype": "Section Break",
+  "label": "Personal ID (Personalausweis)"
+},
+{
+  "description": "Image or Pdf (Bild oder PDF)",
+  "fieldname": "personal_id",
+  "fieldtype": "Attach",
+  "label": "Upload Personal ID (Personalausweis hochladen)"
+},
+{
+  "fieldname": "column_break_aybd",
+  "fieldtype": "Column Break"
+},
+{
+  "fieldname": "personal_id_preview",
+  "fieldtype": "HTML",
+  "label": "Personal ID Preview"
+},
+{
+  "fieldname": "license_section",
+  "fieldtype": "Section Break",
+  "label": "License (Führerschein)"
+},
+{
+  "description": "Image or Pdf (Bild oder PDF)",
+  "fieldname": "license",
+  "fieldtype": "Attach",
+  "label": "Upload License (Führerschein hochladen)"
+},
+{
+  "fieldname": "column_break_oaek",
+  "fieldtype": "Column Break"
+},
+{
+  "fieldname": "license_preview",
+  "fieldtype": "HTML",
+  "label": "License Preview"
+},
+{
+  "fieldname": "section_break_smed",
+  "fieldtype": "Section Break"
+},
   {
    "description": "in Euros",
    "fieldname": "estimated_cost",
