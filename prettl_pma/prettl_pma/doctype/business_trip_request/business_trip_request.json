@@ -80,7 +80,10 @@
   "estimated_hotel_cost",
   "estimated_car_cost",
   "estimated_flight_cost",
-  "actual_cost",
+  "total_actual_cost",
+  "actual_flight_cost",
+  "actual_hotel_cost",
+  "actual_car_cost",
   "tab_3_tab",
   "passport_section",
   "passport",
@@ -100,10 +103,6 @@
   "column_break_fusc",
   "visa_required",
   "expense_approver",
-  "additional_travellers_tab",
-  "section_break_ixwp",
-  "additional_person_travelling",
-  "additional_travelers",
   "section_break_uogg",
   "companions_docs_preview",
   "booking_updates_tab",
@@ -259,27 +258,6 @@
    "fieldname": "section_break_ixwp",
    "fieldtype": "Section Break"
   },
-  {
-   "default": "No (Nein)",
-   "fieldname": "additional_person_travelling",
-   "fieldtype": "Select",
-   "label": "Additional Travelers (Zus\u00e4tzliche Reisende)",
-   "options": "Yes (Ja)\nNo (Nein)",
-   "reqd": 1
-  },
-  {
-    "fieldname": "section_break_qqkk",
-    "fieldtype": "Section Break",
-    "label": "Hotel (Hotel)"
-},
-{
-    "depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
-    "fieldname": "additional_travelers",
-    "fieldtype": "Table",
-    "label": "Additional Travelers (Zusätzliche Reisende)",
-    "mandatory_depends_on": "eval:doc.additional_person_travelling == \"Yes (Ja)\"",
-    "options": "Business Trip Companion"
-},
 {
     "default": "Yes (Ja)",
     "fieldname": "hotel_required",
@@ -692,12 +670,30 @@
   "label": "Estimated Car Cost (Geschätzte Mietwagenkosten)",
   "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
 },
-  {
+{
   "description": "in Euros",
-  "fieldname": "actual_cost",
+  "fieldname": "total_actual_cost",
   "fieldtype": "Currency",
-  "label": "Actual Cost For The Travel Per Person (Tatsächliche Reisekosten pro Person)",
-  "reqd": 1
+  "label": "Total Actual Cost (Tatsächliche Gesamtkosten)",
+  "read_only": 1
+},
+{
+  "description": "in Euros",
+  "fieldname": "actual_flight_cost",
+  "fieldtype": "Currency",
+  "label": "Actual Flight Cost (Tatsächliche Flugkosten)"
+},
+{
+  "description": "in Euros",
+  "fieldname": "actual_hotel_cost",
+  "fieldtype": "Currency",
+  "label": "Actual Hotel Cost (Tatsächliche Hotelkosten)"
+},
+{
+  "description": "in Euros",
+  "fieldname": "actual_car_cost",
+  "fieldtype": "Currency",
+  "label": "Actual Car Cost (Tatsächliche Mietwagenkosten)"
 },
   {
    "fieldname": "section_break_nbtl",
@@ -729,21 +725,6 @@
    "label": "Request Approver (Antragsgenehmiger)",
    "options": "User",
    "read_only": 1
-  },
-  {
-   "fieldname": "additional_travellers_tab",
-   "fieldtype": "Tab Break",
-   "label": "Additional Travellers (Zus\u00e4tzliche Reisende)"
-  },
-  {
-   "fieldname": "section_break_uogg",
-   "fieldtype": "Section Break"
-  },
-  {
-   "depends_on": "eval:doc.additional_person_travelling==\"Yes (Ja)\"",
-   "fieldname": "companions_docs_preview",
-   "fieldtype": "HTML",
-   "label": "companions_docs_preview"
   },
   {
    "fieldname": "booking_updates_tab",
