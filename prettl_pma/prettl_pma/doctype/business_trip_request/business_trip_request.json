@@ -39,7 +39,8 @@
   "passport_gender",
   "passport_number",
   "passport_expiry_date",
-  "passport_mrz_line",
+  "passport_mrz_line1",
+  "passport_mrz_line2",
   "column_break_xdwn",
   "flight_attachment",
   "column_break_fpii",
@@ -517,10 +518,17 @@
 },
 {
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'",
-  "fieldname": "passport_mrz_line",
+  "fieldname": "passport_mrz_line1",
   "fieldtype": "Data",
   "label": "Machine Readable Line (Maschinenlesbare Zeile)",
-  "description": "Please enter the complete first line exactly as shown in your passport.",
+  "description": "Please enter the complete line exactly as shown in your passport.",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'"
+},
+{
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'",
+  "fieldname": "passport_mrz_line2",
+  "fieldtype": "Data",
+  "description": "Please enter the complete line exactly as shown in your passport.",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && doc.flying_within_europe == 'No (Nein)'"
 },
 {
