@@ -76,7 +76,10 @@
   "rent_car_attachment",
   "rent_car_attachment_preview",
   "section_break_smed",
-  "estimated_cost",
+  "total_estimated_cost",
+  "estimated_hotel_cost",
+  "estimated_car_cost",
+  "estimated_flight_cost",
   "actual_cost",
   "tab_3_tab",
   "passport_section",
@@ -658,13 +661,37 @@
   "fieldname": "section_break_smed",
   "fieldtype": "Section Break"
 },
+{
+  "fieldname": "total_estimated_cost",
+  "fieldtype": "Currency",
+  "label": "Total Estimated Cost (Gesamte geschätzte Kosten)",
+  "description": "in Euros",
+  "read_only": 1
+},
   {
-   "description": "in Euros",
-   "fieldname": "estimated_cost",
-   "fieldtype": "Currency",
-   "label": "Estimated Cost For The Travel Per Person (Gesch\u00e4tzte Reisekosten pro Person)",
-   "reqd": 1
-  },
+  "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
+  "description": "in Euros",
+  "fieldname": "estimated_flight_cost",
+  "fieldtype": "Currency",
+  "label": "Estimated Flight Cost (Geschätzte Flugkosten)",
+  "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.hotel_required == 'Yes (Ja)'",
+  "description": "in Euros",
+  "fieldname": "estimated_hotel_cost",
+  "fieldtype": "Currency",
+  "label": "Estimated Hotel Cost (Geschätzte Hotelkosten)",
+  "mandatory_depends_on": "eval:doc.hotel_required == 'Yes (Ja)'"
+},
+{
+  "depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'",
+  "description": "in Euros",
+  "fieldname": "estimated_car_cost",
+  "fieldtype": "Currency",
+  "label": "Estimated Car Cost (Geschätzte Mietwagenkosten)",
+  "mandatory_depends_on": "eval:doc.rent_car_required == 'Yes (Ja)'"
+},
   {
   "description": "in Euros",
   "fieldname": "actual_cost",
