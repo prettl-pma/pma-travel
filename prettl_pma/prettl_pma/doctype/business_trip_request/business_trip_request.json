@@ -485,7 +485,7 @@
     "fieldname": "passport_gender",
     "fieldtype": "Select",
     "label": "Gender (Geschlecht)",
-    "options": "Male (Männlich)\nFemale (Weiblich)",
+    "options": "Male (Männlich)\nFemale (Weiblich)\nGenderqueer\nNon-Conforming\nOther\nPrefer not to say\nTransgender",
     "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)' && (doc.flying_within_europe == 'Yes (Ja)' || doc.flying_within_europe == 'No (Nein)')"
 },
 {
