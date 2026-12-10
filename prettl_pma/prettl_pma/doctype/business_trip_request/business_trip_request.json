@@ -79,9 +79,9 @@
   "total_estimated_cost",
   "estimated_hotel_cost",
   "estimated_car_cost",
-  "estimated_flight_cost",
+  "estimated_flight_1_2_cost",
   "total_actual_cost",
-  "actual_flight_cost",
+  "actual_flight_1_2_cost",
   "actual_hotel_cost",
   "actual_car_cost",
   "tab_3_tab",
@@ -651,12 +651,12 @@
   "description": "in Euros",
   "read_only": 1
 },
-  {
+{
   "depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'",
   "description": "in Euros",
-  "fieldname": "estimated_flight_cost",
+  "fieldname": "estimated_flight_1_2_cost",
   "fieldtype": "Currency",
-  "label": "Estimated Flight Cost (Geschätzte Flugkosten)",
+  "label": "Estimated Flight 1 + 2 Cost (Geschätzte Flugkosten 1 + 2)",
   "mandatory_depends_on": "eval:doc.flight_is_required == 'Yes (Ja)'"
 },
 {
@@ -684,9 +684,9 @@
 },
 {
   "description": "in Euros",
-  "fieldname": "actual_flight_cost",
+  "fieldname": "actual_flight_1_2_cost",
   "fieldtype": "Currency",
-  "label": "Actual Flight Cost (Tatsächliche Flugkosten)"
+  "label": "Actual Flight 1 + 2 Cost (Tatsächliche Flugkosten 1 + 2)"
 },
 {
   "description": "in Euros",
