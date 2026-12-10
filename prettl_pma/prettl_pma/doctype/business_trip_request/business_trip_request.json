@@ -734,6 +734,7 @@
   {
    "fieldname": "booking_updates_tab",
    "fieldtype": "Tab Break",
+   "permlevel": 1,
    "label": "Booking Updates (Buchung Aktualisierungen)"
   },
   {
